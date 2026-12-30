@@ -46,7 +46,7 @@ I like to share what I make for myself, so here it is, for my fellow freelance n
 | 🎨 **Your stack as a language bar** | In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else. |
 | 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. |
 | ✉️ **HTML that mail clients accept** | A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode. |
-| 🚀 **Straight into Infomaniak** | With `-push`, the signature goes to your mailbox through the API. It asks before replacing one or changing the default. |
+| 🚀 **Straight into Infomaniak** | With `-push`, the signature goes to your mailbox through the [@Infomaniak](https://github.com/Infomaniak) API. It asks before replacing one or changing the default. |
 | 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes one HTML file. |
 
 ## Install
@@ -104,7 +104,7 @@ The small GitHub icon links to this repository. To remove or replace it, edit [`
 
 ### Infomaniak
 
-Create a token in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list), with the narrowest mail scope and an expiry date. Then write `infomaniak.env` next to your `.env`, readable by you alone (`chmod 600`):
+Create a token in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list), with the `mail` scope and an expiry date. Then write `infomaniak.env` next to your `.env`, readable by you alone (`chmod 600`):
 
 | Variable | Meaning |
 | --- | --- |

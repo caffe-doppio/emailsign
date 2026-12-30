@@ -1,6 +1,8 @@
 # Infomaniak signatures API
 
-What emailsign relies on, and what we learned by using it. Three kinds of statements, kept apart:
+What emailsign relies on in the API of [@Infomaniak](https://github.com/Infomaniak), and what we learned by using it. The official reference: [Mailboxes > Signatures](https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/signatures).
+
+Three kinds of statements, kept apart:
 
 - **Seen**: observed on the live API on 2026-12-30, with one mailbox on a custom domain.
 - **Documented**: read in Infomaniak's OpenAPI file, downloaded the same day (OpenAPI 3.1.0, API version 1.0.0). Not tried unless marked as seen.
@@ -13,6 +15,7 @@ The client is [`internal/infomaniak`](../internal/infomaniak/infomaniak.go).
 - Base URL: `https://api.infomaniak.com`.
 - Every request carries `Authorization: Bearer $IK_TOKEN`.
 - Tokens are created in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list). According to [Infomaniak's FAQ](https://www.infomaniak.com/en/support/faq/2582), a token is shown once, lasts forever unless you choose a duration, and is disabled after a year without use.
+- Scope: `mail`, according to the official reference. Our own token also had `workspace:mail`; with both, listing, creating and uploading an image were seen to work.
 
 Every route below starts with `/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures`:
 
@@ -94,7 +97,6 @@ Error answers carry `error.code` and `error.description`.
 
 ## Still unknown
 
-- The name of the narrowest scope that covers signatures.
 - The rate limit. The answers we inspected carried no header about it.
 - Whether free addresses (ik.me, etik.com, ikmail.com) can use these routes.
 
