@@ -25,7 +25,7 @@ Copy [.env.example](.env.example) to `~/.config/emailsign/.env` and fill it in.
 | `SIG_LINKEDIN`, `SIG_GITHUB` | Handles alone, not URLs |
 | `SIG_LOCATION` | City, as displayed |
 | `SIG_SIRET` | French business ID, 14 digits, checksum verified |
-| `SIG_PHOTO_URL` | `https://` URL of a square photo or logo, shown as a 68 px circle |
+| `SIG_PHOTO_URL` | `https://` URL of a square photo or logo, shown as a 72 px circle. Crop transparent margins: they make it look smaller |
 | `SIG_PGP_KEY` | Fingerprint, key ID or email address that selects one key |
 
 Every key is required. The file is read, never written. Use `-env path/to/file` for another location.

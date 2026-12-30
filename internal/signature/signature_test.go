@@ -129,10 +129,10 @@ func TestRender(t *testing.T) {
 		"D&#233;veloppeuse &lt;script&gt;",
 		"R&amp;D &#183; IA",
 		`href="tel:&#43;33639981234"`,
-		"SIRET 123 456 782 00010</span> &#183; ",
+		"SIRET 123 456 782 00010</td>",
 		"London, UK",
 		`width="60%" height="12" bgcolor="#00ADD8"`,
-		`src="https://github.com/octocat.png" alt="Ada Lovelace" width="68" height="68"`,
+		`src="https://github.com/octocat.png" alt="Ada Lovelace" width="72" height="72"`,
 	} {
 		if !strings.Contains(string(html), want) {
 			t.Errorf("missing %s", want)

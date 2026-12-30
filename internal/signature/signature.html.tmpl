@@ -5,8 +5,8 @@
       <span style="font-size: 13pt; line-height: 1.5; color: #1f2328;">{{.Job}}</span><br>
       <span style="font-size: 10pt; line-height: 1.5; color: #59636e;">{{range $i, $s := .Scope}}{{if $i}} · {{end}}{{$s}}{{end}}</span>
     </td>
-    <td width="68" valign="top" style="width: 68px; padding: 24px 24px 0 0; vertical-align: top;">
-      <img src="{{.PhotoURL}}" alt="{{.FirstName}} {{.LastName}}" width="68" height="68" style="display: block; width: 68px; height: 68px; min-width: 68px; border: 0; border-radius: 50%; background-color: #ffffff; object-fit: cover;">
+    <td width="72" valign="top" style="width: 72px; padding: 24px 24px 0 0; vertical-align: top;">
+      <img src="{{.PhotoURL}}" alt="{{.FirstName}} {{.LastName}}" width="72" height="72" style="display: block; width: 72px; height: 72px; min-width: 72px; border: 0; border-radius: 50%; background-color: #ffffff; object-fit: cover;">
     </td>
   </tr>
   <tr>
@@ -26,7 +26,14 @@
     </td>
   </tr>
   <tr>
-    <td valign="middle" style="padding: 4px 0 16px 24px; vertical-align: middle; font-size: 8pt; line-height: 1.4; color: #59636e;"><span style="white-space: nowrap;">SIRET {{.GroupedSIRET}}</span> · <span style="white-space: nowrap;">PGP <span style="font-family: 'Courier New', Courier, monospace;">{{.Fingerprint}}</span></span></td>
+    <td valign="middle" style="padding: 4px 16px 16px 24px; vertical-align: middle;">
+      <table role="presentation" align="left" cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="padding: 0; font-size: 8pt; line-height: 1.4; white-space: nowrap; color: #59636e;">SIRET {{.GroupedSIRET}}</td></tr>
+      </table>
+      <table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="padding: 0; font-size: 8pt; line-height: 1.4; white-space: nowrap; color: #59636e;">PGP <span style="font-family: 'Courier New', Courier, monospace;">{{.Fingerprint}}</span></td></tr>
+      </table>
+    </td>
     <td align="right" valign="middle" style="padding: 4px 24px 16px 0; vertical-align: middle; text-align: right; font-size: 8pt; line-height: 1;"><a href="https://github.com/caffe-doppio/emailsign" title="Made with emailsign" style="text-decoration: none;"><img src="https://raw.githubusercontent.com/caffe-doppio/emailsign/main/docs/github-mark.png" alt="Made with emailsign" width="20" height="20" style="width: 20px; height: 20px; border: 0; vertical-align: middle;"></a></td>
   </tr>
   <tr>
