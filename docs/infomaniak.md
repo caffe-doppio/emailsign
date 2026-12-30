@@ -15,7 +15,7 @@ The client is [`internal/infomaniak`](../internal/infomaniak/infomaniak.go).
 - Base URL: `https://api.infomaniak.com`.
 - Every request carries `Authorization: Bearer $IK_TOKEN`.
 - Tokens are created in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list). According to [Infomaniak's FAQ](https://www.infomaniak.com/en/support/faq/2582), a token is shown once, lasts forever unless you choose a duration, and is disabled after a year without use.
-- Scope: `mail`, according to the official reference. Our own token also had `workspace:mail`; with both, listing, creating and uploading an image were seen to work.
+- Scope: `mail`, according to the official reference. Seen on 2026-12-30: a token with `mail` alone lists signatures. Sent incomplete requests to create, update and upload, it gets the same 422 and 404 answers as a token that also has `workspace:mail`, never a 403. 💬 A complete write with `mail` alone was not tried.
 
 Every route below starts with `/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures`:
 
@@ -90,7 +90,9 @@ This is what was stored for a signature created with `-push`:
 | --- | --- | --- |
 | 401 | Token wrong, expired or revoked | 💬 |
 | 403 | The scope of the token does not cover the request | 💬 |
+| 404 `object_not_found` | Unknown signature ID | Seen |
 | 404 | Wrong service ID or mailbox name | 💬 |
+| 422 `validation_failed` | A required field is missing; `error.errors` names it | Seen |
 | 500 `cannot_create_object` | On `/upload`, a `data:` URL instead of bare base64 | Seen |
 
 Error answers carry `error.code` and `error.description`.
