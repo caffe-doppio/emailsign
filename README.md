@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🖋️ emailsign
+# ✍🏼 emailsign
 
 **An email signature that looks like a GitHub repository card.**<br>
 Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, a new job title takes three questions, and Infomaniak and Thunderbird users can skip the copy-paste.
@@ -21,14 +21,28 @@ Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, 
 
 ## Contents
 
-- [Why](#why)
-- [How it works](#how-it-works)
-- [Install](#install)
-- [Usage](#usage)
-  - [Configuration](#configuration) · [PGP key](#pgp-key) · [Colours](#colours) · [Infomaniak](#infomaniak) · [Thunderbird](#thunderbird)
-- [Mail clients](#mail-clients)
-- [Development](#development)
-- [License](#license)
+- [✍🏼 emailsign](#-emailsign)
+  - [Contents](#contents)
+  - [Why](#why)
+  - [How it works](#how-it-works)
+    - [✍🏼 One signature per job](#-one-signature-per-job)
+    - [Change one line, keep the rest](#change-one-line-keep-the-rest)
+    - [Your stack as a language bar](#your-stack-as-a-language-bar)
+    - [🔑 A PGP key that works](#-a-pgp-key-that-works)
+    - [HTML that mail clients accept](#html-that-mail-clients-accept)
+    - [🚀 Straight into Infomaniak](#-straight-into-infomaniak)
+    - [Or into Thunderbird](#or-into-thunderbird)
+    - [No network unless you ask](#no-network-unless-you-ask)
+  - [Install](#install)
+  - [Usage](#usage)
+    - [Configuration](#configuration)
+    - [PGP key](#pgp-key)
+    - [Colours](#colours)
+    - [Infomaniak](#infomaniak)
+    - [Thunderbird](#thunderbird)
+  - [Mail clients](#mail-clients)
+  - [Development](#development)
+  - [License](#license)
 
 ## Why
 
@@ -40,16 +54,37 @@ I like to share what I make for myself, so here it is, for my fellow freelance n
 
 ## How it works
 
-| | |
-| --- | --- |
-| 🧰 **One signature per job** | Your details live in one file. The wizard asks for the job title, the scope and the stack, shows a preview, then writes `firstname_job-title.html`. It asks before overwriting. |
-| ✏️ **Change one line, keep the rest** | Your last answers are already filled in: Enter keeps a line, or edit it in place. If the stack no longer adds up to 100%, it offers to scale it. |
-| 🎨 **Your stack as a language bar** | In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else. |
-| 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. Thirty days before the end, it gives you the command to renew. |
-| ✉️ **HTML that mail clients accept** | A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode. |
-| 🚀 **Straight into Infomaniak** | With `-push`, the signature goes to your mailbox through the [@Infomaniak](https://github.com/Infomaniak) API. It asks before replacing one or changing the default. |
-| 🐦 **Or into Thunderbird** | With `-thunderbird`, the file goes into your local profile and the settings point to it, for the addresses you choose. |
-| 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. `-thunderbird` adds your local profile, still without network. |
+### ✍🏼 One signature per job
+
+Your details live in one file. The wizard asks for the job title, the scope and the stack, shows a preview, then writes `firstname_job-title.html`. It asks before overwriting.
+
+### Change one line, keep the rest
+
+Your last answers are already filled in: Enter keeps a line, or edit it in place. If the stack no longer adds up to 100%, it offers to scale it.
+
+### Your stack as a language bar
+
+In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else.
+
+### 🔑 A PGP key that works
+
+The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. Thirty days before the end, it gives you the command to renew.
+
+### HTML that mail clients accept
+
+A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode.
+
+### 🚀 Straight into Infomaniak
+
+With `-push`, the signature goes to your mailbox through the [@Infomaniak](https://github.com/Infomaniak) API. It asks before replacing one or changing the default.
+
+### Or into Thunderbird
+
+With `-thunderbird`, the file goes into your local profile and the settings point to it, for the addresses you choose.
+
+### No network unless you ask
+
+Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. `-thunderbird` adds your local profile, still without network. |
 
 ## Install
 
@@ -148,7 +183,12 @@ The small GitHub icon links to this repository. To remove or replace it, edit [`
 
 ### Infomaniak
 
-Create a token in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list), with the `mail` scope and an expiry date. Then write `infomaniak.env` next to your `.env`, readable by you alone (`chmod 600`):
+Create a token in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list), with the `mail` scope and an expiry date.
+
+> [!CAUTION]
+> The token gives access to your mailbox settings, and lasts forever unless you set an expiry date. Never commit it.
+
+Then write `infomaniak.env` next to your `.env`, readable by you alone (`chmod 600`):
 
 | Variable | Meaning |
 | --- | --- |
@@ -163,10 +203,8 @@ emailsign -upload-photo photo.png    # host a photo, print the SIG_PHOTO_URL lin
 
 The signature is named after the job, such as `emailsign: IT Consultant`. If it exists, emailsign asks before replacing it. It then reads the signature back and lists any link, image or colour that Infomaniak changed. Making it the default is a separate question, and your default for replies never changes.
 
-To install a signature you already generated, give the same job title and answer `n` to the overwrite question.
-
-> [!CAUTION]
-> The token gives access to your mailbox settings, and lasts forever unless you set an expiry date. Never commit it.
+> [!TIP]
+> To install a signature you already generated, give the same job title and answer `n` to the overwrite question.
 
 What the API does, including where it departs from its documentation: [`docs/infomaniak.md`](docs/infomaniak.md).
 
@@ -190,12 +228,10 @@ Three settings change in `prefs.js`: `attach_signature`, `sig_file` and `sig_fil
 
 ## Mail clients
 
-| Client | Result |
-| --- | --- |
-| Infomaniak Mail | Checked, pasted as HTML and with `-push` |
-| Thunderbird | Checked. The settings written by `-thunderbird` were checked with version 162 on macOS |
-| Outlook for Windows | Not tested. It ignores `border-radius`, so expect a square photo unless the image itself is round |
-| Others | Not tested. Issues with a screenshot are welcome |
+**Infomaniak Mail** Checked, pasted as HTML and with `-push`
+**Thunderbird** Checked. The settings written by `-thunderbird` were checked with version 162 on macOS 26.7.3
+
+Issues with a screenshot and contributions for others mail clients are welcome
 
 ## Development
 
@@ -212,7 +248,23 @@ The [mutation tests](internal/mutation/mutation_test.go) are a short list writte
 
 ## License
 
-[EUPL-1.2](LICENSE). The colours in `colors.css` come from GitHub Linguist and the icon from [Octicons](https://github.com/primer/octicons), both under the MIT License. The GitHub logo is a trademark of GitHub, Inc.
+[EUPL-1.2](LICENSE).
+
+> The colours in `colors.css` come from GitHub Linguist and the icon from [Octicons](https://github.com/primer/octicons), both under the MIT License. The GitHub logo is a trademark of GitHub, Inc.
+
+> [!TIP]
+> Compatible Licences according to Article 5 EUPL :
+>
+> - GNU General Public License (GPL) v. 2, v. 3
+> - GNU Affero General Public License (AGPL) v. 3
+> - Open Software License (OSL) v. 2.1, v. 3.0
+> - Eclipse Public License (EPL) v. 1.0
+> - CeCILL v. 2.0, v. 2.1
+> - Mozilla Public Licence (MPL) v. 2
+> - Québec Free and Open-Source Licence - Reciprocity (LiLiQ-R) or Strong Reciprocity (LiLiQ-R+).
+> - GNU Lesser General Public Licence (LGPL) v. 2.1, v. 3
+> - Creative Commons Attribution-ShareAlike v. 3.0 Unported (CC BY-SA 3.0) for works other than software
+> - European Union Public Licence (EUPL) v. 1.1, v. 1.2
 
 <!-- epistem:begin
 convention: epistem/1.2.0
