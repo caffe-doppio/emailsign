@@ -1,36 +1,64 @@
-# emailsign
+<div align="center">
 
-Generate an HTML email signature that looks like a GitHub repository card, with your stack as the language bar.
+# 🖋️ emailsign
 
-![Example signature for the fictional Ada Lovelace: name, job title, skills, contact details, PGP fingerprint and a bar coloured by technology](docs/preview.png)
+**An email signature that looks like a GitHub repository card.**<br>
+Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, and a new job title takes three questions.
 
-I apply for different kinds of work, and each one calls for a different job title, scope and stack. Editing the HTML by hand every time got old. `emailsign` keeps what never changes in a file, asks for the rest, and writes one signature per job.
+[![CI](https://github.com/caffe-doppio/emailsign/actions/workflows/ci.yml/badge.svg)](https://github.com/caffe-doppio/emailsign/actions/workflows/ci.yml)
+[![License: EUPL-1.2](https://img.shields.io/badge/license-EUPL--1.2-blue)](LICENSE)
+[![Go 1.26+](https://img.shields.io/badge/go-1.26+-00ADD8?logo=go&logoColor=white)](go.mod)
+[![Standard library only](https://img.shields.io/badge/dependencies-none-brightgreen)](go.mod)
+
+![Example signature: Ada Lovelace, IT Consultant, with three key skills, a round avatar, phone, LinkedIn, GitHub and location, then SIRET and PGP fingerprint, and a bar at the bottom in the GitHub colours of Go, Python and Shell](docs/preview.png)
+
+<sub>Ada's details are fictional. The bar reads Go 45%, Python 30%, Shell 25%, for those who know the colours.</sub>
+
+</div>
+
+> [!NOTE]
+> **Made for freelancers in France.** Every field is required, including the SIRET, the French business ID.
+
+## Contents
+
+- [Why](#why)
+- [How it works](#how-it-works)
+- [Install](#install)
+- [Usage](#usage)
+  - [Configuration](#configuration) · [PGP key](#pgp-key) · [Colours](#colours)
+- [Mail clients](#mail-clients)
+- [Development](#development)
+- [License](#license)
+
+## Why
+
+I am a bit of a Swiss Army knife: business software, AI integration, product ownership. So I often adapt my signature to the mission. It is a simple edit, but why do it by hand when a small CLI can?
+
+emailsign keeps what never changes in a file, asks for the rest, and writes one signature per job.
+
+I like to share what I make for myself, so here it is, for my fellow freelance nerds.
+
+## How it works
+
+| | |
+| --- | --- |
+| 🧰 **One signature per job** | Your details live in one file. The wizard asks for the job title, the scope and the stack, then writes `firstname_job-title.html`. It asks before overwriting. |
+| 🎨 **Your stack as a language bar** | In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else. |
+| 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. |
+| ✉️ **HTML that mail clients accept** | A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode. |
+| 🔒 **No network** | emailsign reads your file and your keyring, and writes one HTML file. |
 
 ## Install
 
-You need Go 1.26 or later, and GnuPG with your secret key in its keyring.
+Requires Go 1.26 or later, and GnuPG with your secret key in its keyring.
 
 ```bash
 go install github.com/caffe-doppio/emailsign/cmd/emailsign@latest
 ```
 
-## Set up
+Then copy [`.env.example`](.env.example) to `~/.config/emailsign/.env` and [fill it in](#configuration).
 
-Copy [.env.example](.env.example) to `~/.config/emailsign/.env` and fill it in.
-
-| Key | Value |
-| --- | --- |
-| `SIG_FIRST_NAME`, `SIG_LAST_NAME` | As displayed |
-| `SIG_PHONE` | International format, with the spacing you want shown |
-| `SIG_LINKEDIN`, `SIG_GITHUB` | Handles alone, not URLs |
-| `SIG_LOCATION` | City, as displayed |
-| `SIG_SIRET` | French business ID, 14 digits, checksum verified |
-| `SIG_PHOTO_URL` | `https://` URL of a square photo or logo, shown as a 72 px circle. Crop transparent margins: they make it look smaller |
-| `SIG_PGP_KEY` | Fingerprint, key ID or email address that selects one key |
-
-Every key is required. The file is read, never written. Use `-env path/to/file` for another location.
-
-## Use
+## Usage
 
 ```console
 $ emailsign
@@ -41,46 +69,75 @@ Stack in percent, such as Go 45, Python 30, Shell 25: Go 45, Python 30, Shell 25
 Wrote ada_it-consultant.html
 ```
 
-If the file exists, `emailsign` asks before overwriting it. The stack must add up to 100%.
+Paste the HTML source into your mail client if it has an HTML editor. Otherwise, open the file in a browser, select all, copy, and paste into the signature settings.
 
-To install the signature, paste the HTML source if your mail client accepts it. Otherwise open the file in a browser, select all, copy, and paste into the signature editor.
+### Configuration
 
-The small GitHub icon links to this repository. To remove or replace it, edit [signature.html.tmpl](internal/signature/signature.html.tmpl) and rebuild.
+Read from `~/.config/emailsign/.env`, or the file given to `-env`.
+
+| Variable | Meaning |
+| --- | --- |
+| `SIG_FIRST_NAME`, `SIG_LAST_NAME` | As displayed |
+| `SIG_PHONE` | International format, with the spacing you want shown |
+| `SIG_LINKEDIN`, `SIG_GITHUB` | Handles alone, not URLs |
+| `SIG_LOCATION` | City, as displayed |
+| `SIG_SIRET` | 14 digits, checksum verified |
+| `SIG_PHOTO_URL` | `https://` URL of a square photo or logo, shown as a 72 px circle. Crop transparent margins: they make it look smaller |
+| `SIG_PGP_KEY` | Fingerprint, key ID or email address that selects one key |
 
 ### PGP key
 
-The fingerprint comes from GnuPG, not from the `.env` file. `emailsign` stops if the key is revoked, expired, disabled or missing, or if `SIG_PGP_KEY` matches several usable keys. It asks for the *secret* key, so you cannot advertise a key you are unable to use.
+emailsign looks for a *secret* key, so you cannot advertise a key you are unable to use. If `SIG_PGP_KEY` matches several usable keys, it lists them and stops: set it to one fingerprint.
 
 ### Colours
 
-[colors.css](internal/signature/colors.css) holds the language colours from [GitHub Linguist](https://github.com/github-linguist/linguist) (MIT License) and is embedded in the binary. Names are not case-sensitive.
+[`colors.css`](internal/signature/colors.css) holds the language colours of [GitHub Linguist](https://github.com/github-linguist/linguist) and is embedded in the binary. Names are not case-sensitive, and the total must be 100%.
 
-To add a tool that is not a language, or change a colour, create `colors.css` next to your `.env`:
+To add a tool that is not a language, or change a colour, create a `colors.css` next to your `.env`:
 
 ```css
 [data-lang="Grist"] { background-color: #16b378; }
 ```
 
-## Email compatibility
+The small GitHub icon links to this repository. To remove or replace it, edit [`signature.html.tmpl`](internal/signature/signature.html.tmpl) and rebuild.
 
-The output is a table with inline styles, at most 600 px wide. It uses web-safe fonts, fixed image dimensions, and an explicit white background for dark mode. It has no `<style>`, no script and no non-ASCII byte.
+## Mail clients
 
-I have checked the rendering in Firefox and Infomaniak Mail. Outlook for Windows ignores `border-radius` and shows a square photo.
+| Client | Result |
+| --- | --- |
+| Infomaniak Mail | Checked, pasted as HTML |
+| Outlook for Windows | Not tested. It ignores `border-radius`, so expect a square photo unless the image itself is round |
+| Others | Not tested. Issues with a screenshot are welcome |
 
 ## Development
 
 ```bash
 go test ./...
-go test -tags mutation ./internal/mutation
-go run ./cmd/leakcheck
+go test -tags mutation ./internal/mutation   # remove each guard, expect a failure
+go run ./cmd/leakcheck                       # before every commit
 ```
 
-There are no dependencies outside the standard library.
+The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompt and a few others.
 
-**Mutation tests** remove one guard at a time, such as the SIRET checksum or the overwrite prompt, and expect the tests to fail. The [list](internal/mutation/mutation_test.go) is short and written by hand.
-
-**`leakcheck`** fails if the repository contains a phone number, a SIRET, an upper-case PGP fingerprint or a `SIG_*` assignment that is not in `.env.example`. It checks current files, not past commits, and does not detect names, handles or photo URLs on their own. Run it before you commit: once CI sees a value, it is already public.
+`leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint or a `SIG_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
 
 ## License
 
 [EUPL-1.2](LICENSE). The colours in `colors.css` come from GitHub Linguist and the icon from [Octicons](https://github.com/primer/octicons), both under the MIT License. The GitHub logo is a trademark of GitHub, Inc.
+
+<!-- epistem:begin
+convention: epistem/1.2.0
+legend:
+  nature : 🔗 inference · 💭 hypothesis · 💬 unverified · ➖ unverifiable
+  cycle  : 🔜 to verify · 🔢 to quantify · ✔️ confirmed · ✖️ refuted
+ai:
+  assisted: true
+  model: claude-opus-5-6
+  scope: code, tests, writing
+  framework: AI Fluency 4D (Delegation, Description, Discernment, Diligence)
+  accountability: Sasha
+doc:
+  version: 0.01.000
+  versioning: pridever/0.2.0 (https://pridever.org/)
+  demarque: false
+epistem:end -->
