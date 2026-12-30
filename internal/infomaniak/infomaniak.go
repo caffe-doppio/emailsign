@@ -62,8 +62,8 @@ type Signatures struct {
 	Forced       bool        `json:"is_forced"`
 }
 
-// Named returns the signature with this name, or nil. The API allows several
-// signatures to share a name; choosing one would be a guess.
+// Named returns the signature with this name, or nil. Nothing in the API
+// documentation makes names unique; choosing between two would be a guess.
 func (s Signatures) Named(name string) (*Signature, error) {
 	var found *Signature
 	for i := range s.List {
@@ -205,13 +205,21 @@ func hint(status int) string {
 	return ""
 }
 
-var landmarkRE = regexp.MustCompile(`(?:href|src)="([^"]+)"|(#[0-9A-Fa-f]{6})`)
+var (
+	landmarkRE = regexp.MustCompile(`(?:href|src)="([^"]+)"|(#[0-9A-Fa-f]{6})`)
+	rgbRE      = regexp.MustCompile(`rgb\((\d+), ?(\d+), ?(\d+)\)`)
+)
 
 // Lost returns the links, images and colours of sent that are not in stored.
 // Infomaniak rewrites the HTML it receives, so the two never match exactly.
 func Lost(sent, stored string) []string {
 	var lost []string
 	stored = strings.ToLower(html.UnescapeString(stored))
+	stored = rgbRE.ReplaceAllStringFunc(stored, func(s string) string { // same colour, other notation
+		var r, g, b int
+		fmt.Sscanf(strings.ReplaceAll(s, " ", ""), "rgb(%d,%d,%d)", &r, &g, &b)
+		return fmt.Sprintf("#%02x%02x%02x", r, g, b)
+	})
 	for _, m := range landmarkRE.FindAllStringSubmatch(sent, -1) {
 		landmark := html.UnescapeString(m[1] + m[2])
 		if !strings.Contains(stored, strings.ToLower(landmark)) && !slices.Contains(lost, landmark) {

@@ -139,6 +139,7 @@ func TestRender(t *testing.T) {
 		`href="tel:&#43;33639981234"`,
 		"SIRET 123 456 782 00010</td>",
 		"London, UK",
+		`title="Go 60%, C&#43;&#43; 40%"`, // Infomaniak drops aria-label
 		`width="60%" height="12" bgcolor="#00ADD8"`,
 		`src="https://github.com/octocat.png" alt="Ada Lovelace" width="72" height="72"`,
 	} {

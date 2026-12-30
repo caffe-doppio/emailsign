@@ -53,7 +53,7 @@ func TestErrors(t *testing.T) {
 
 func TestLost(t *testing.T) {
 	sent := `<a href="tel:&#43;33" style="color: #1F2328"><img src="https://example.org/a?b&amp;c">`
-	if lost := Lost(sent, `<style></style><img src="https://example.org/a?b&c"><a href='tel:+33' style="color:#1f2328">`); lost != nil {
+	if lost := Lost(sent, `<style></style><img src="https://example.org/a?b&c"><a href='tel:+33' style="color: rgb(31, 35, 40)">`); lost != nil {
 		t.Errorf("only rewritten, but got %v", lost)
 	}
 	if lost := Lost(sent, `<img src="https://example.org/a?b&amp;c">`); !slices.Equal(lost, []string{"tel:+33", "#1F2328"}) {

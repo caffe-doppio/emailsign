@@ -1,5 +1,6 @@
 // Command leakcheck fails when the repository holds a phone number, a SIRET, a
-// PGP fingerprint or a SIG_* or IK_* assignment that is not in .env.example. It never
+// PGP fingerprint, an API token, an Infomaniak service ID or a SIG_* or IK_*
+// assignment that is not in .env.example. It never
 // prints the value it found: CI logs are public.
 package main
 
@@ -15,6 +16,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"unicode"
 
 	"github.com/caffe-doppio/emailsign/internal/signature"
 )
@@ -43,6 +45,16 @@ var shapes = []struct {
 	{"PGP fingerprint", regexp.MustCompile(`\b(?:[0-9A-F]{4}[ \x{a0}]*){9}[0-9A-F]{4}\b`), func(s string) string {
 		return separators.ReplaceAllString(s, "")
 	}},
+	{"API token", regexp.MustCompile(`(?i:bearer)[ \t]+[A-Za-z0-9._~+/=-]{20,}`), strings.TrimSpace},
+	// Infomaniak tokens are 80 characters long, seen on 2026-12-30. Mixed case and
+	// digits are required, or a Markdown rule of 80 dashes would match.
+	{"API token", regexp.MustCompile(`[A-Za-z0-9_-]{80,}`), func(s string) string {
+		if len(s) != 80 || !strings.ContainsFunc(s, unicode.IsDigit) || strings.ToLower(s) == s || strings.ToUpper(s) == s {
+			return ""
+		}
+		return s
+	}},
+	{"Infomaniak service ID", regexp.MustCompile(`mail_hostings/\d{4,}`), strings.TrimSpace},
 	{"SIG_* or IK_* value", regexp.MustCompile(`(?m)^[ \t]*(?:export[ \t]+)?(?:SIG|IK)_[A-Z_]+[ \t]*=[ \t]*\S.*$`), func(s string) string {
 		return strings.TrimPrefix(strings.TrimSpace(s), "export ")
 	}},

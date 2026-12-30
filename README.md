@@ -124,11 +124,14 @@ To install a signature you already generated, give the same job title and answer
 > [!CAUTION]
 > The token gives access to your mailbox settings, and lasts forever unless you set an expiry date. Never commit it.
 
+What the API does, including where it departs from its documentation: [`docs/infomaniak.md`](docs/infomaniak.md).
+
 ## Mail clients
 
 | Client | Result |
 | --- | --- |
-| Infomaniak Mail | Checked, pasted as HTML |
+| Infomaniak Mail | Checked, pasted as HTML and with `-push` |
+| Thunderbird | Checked |
 | Outlook for Windows | Not tested. It ignores `border-radius`, so expect a square photo unless the image itself is round |
 | Others | Not tested. Issues with a screenshot are welcome |
 
@@ -142,7 +145,7 @@ go run ./cmd/leakcheck                       # before every commit
 
 The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompts and a few others. The Infomaniak tests run against a local stand-in, never the real API.
 
-`leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint or a `SIG_*` or `IK_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
+`leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint, an API token, an Infomaniak service ID or a `SIG_*` or `IK_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
 
 ## License
 

@@ -32,6 +32,7 @@ var mutants = []struct{ name, file, old, new string }{
 	{"bare answer refused", "internal/infomaniak/infomaniak.go", "if answer.Data != nil {", "if true {"},
 	{"changed HTML unnoticed", "internal/infomaniak/infomaniak.go", "!strings.Contains(stored, strings.ToLower(landmark)) && ", "false && "},
 	{"homonym chosen", "internal/infomaniak/infomaniak.go", "if found != nil {", "if false {"},
+	{"dashes taken for a token", "cmd/leakcheck/main.go", "!strings.ContainsFunc(s, unicode.IsDigit) || strings.ToLower(s) == s || strings.ToUpper(s) == s", "!strings.ContainsFunc(s, unicode.IsDigit) && false"},
 	{"leak not reported", "cmd/leakcheck/main.go", "if leaks > 0 {", "if false {"},
 }
 
