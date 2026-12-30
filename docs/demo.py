@@ -29,9 +29,9 @@ CELL_W, CELL_H, SIZE, PAD = 12, 26, 20, 16  # this font is 0.6 em wide
 BACKGROUND, TEXT, DIM = "#0d1117", "#e6edf3", "#8b949e"
 USER, ON_USER = "#e6e6e6", "#0d1117"
 FOLDER, ON_FOLDER = "#1f6feb", "#ffffff"
-BRANCH, ON_BRANCH = "#56b97f", "#0d1117"
 DOTS, CURSOR = "#484f58", "#b1bac4"
 SGR = {"2": DIM, "31": "#ff7b72", "32": "#3fb950", "33": "#d29922", "36": "#39c5cf"}
+BRANCH, ON_BRANCH = SGR["32"], "#0d1117"
 
 # What Ada types at each question. Every token is a frame.
 SESSION = [

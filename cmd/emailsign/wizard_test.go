@@ -145,6 +145,18 @@ func TestPreviewIsAligned(t *testing.T) {
 	}
 }
 
+func TestBanner(t *testing.T) {
+	var plain, colored bytes.Buffer
+	wizard{out: &plain}.banner()
+	wizard{out: &colored, color: true}.banner()
+	if strings.ContainsAny(plain.String(), "~\x1b") || strings.Contains(colored.String(), "~") {
+		t.Errorf("a mark or a colour is left:\n%s\n%s", &plain, &colored)
+	}
+	if n := strings.Count(logo, "~"); n != 6 {
+		t.Errorf("%d rows of lettering are marked, want 6", n)
+	}
+}
+
 func TestANSI(t *testing.T) {
 	for hex, want := range map[string]string{"#000000": "38;5;16", "#ffffff": "38;5;231", "#00ADD8": "38;5;38"} {
 		if got := ansi(hex); got != want {

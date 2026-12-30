@@ -60,7 +60,7 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 	}
 	w := newWizard(in, out)
 	if w.screen {
-		fmt.Fprintln(out, w.paint(cyan, logo))
+		w.banner()
 	}
 	fmt.Fprintln(out, "Hello,", w.paint(bold, card.FirstName))
 

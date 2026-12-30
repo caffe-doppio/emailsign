@@ -17,13 +17,13 @@ import (
 )
 
 // The lettering is the "standard" font of figlet, with ' for the backtick that a
-// raw string cannot hold.
-const logo = `                      _ _     _
-  ___ _ __ ___   __ _(_) |___(_) __ _ _ __
- / _ \ '_ ' _ \ / _' | | / __| |/ _' | '_ \
-|  __/ | | | | | (_| | | \__ \ | (_| | | | |
- \___|_| |_| |_|\__,_|_|_|___/_|\__, |_| |_|
-                                |___/
+// raw string cannot hold. A ~ marks where "sign" starts, in another colour.
+const logo = `                      _ _~     _
+  ___ _ __ ___   __ _(_) |~___(_) __ _ _ __
+ / _ \ '_ ' _ \ / _' | | ~/ __| |/ _' | '_ \
+|  __/ | | | | | (_| | | ~\__ \ | (_| | | | |
+ \___|_| |_| |_|\__,_|_|_~|___/_|\__, |_| |_|
+                         ~       |___/
   your stack, your key, your signature
 `
 
@@ -84,6 +84,13 @@ func (w wizard) paint(code, s string) string {
 		return s
 	}
 	return "\x1b[" + code + "m" + s + "\x1b[0m"
+}
+
+func (w wizard) banner() {
+	for line := range strings.SplitSeq(logo, "\n") {
+		email, sign, _ := strings.Cut(line, "~")
+		fmt.Fprintln(w.out, w.paint(cyan, email)+w.paint(green, sign))
+	}
 }
 
 func (w wizard) done(message, detail string) {
