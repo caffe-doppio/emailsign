@@ -92,12 +92,12 @@ emailsign looks for a *secret* key, so you cannot advertise a key you are unable
 
 ### Colours
 
-[`colors.css`](internal/signature/colors.css) holds the language colours of [GitHub Linguist](https://github.com/github-linguist/linguist) and is embedded in the binary. Names are not case-sensitive, and the total must be 100%.
+[`colors.css`](internal/signature/colors.css) holds the language colours of [GitHub Linguist](https://github.com/github-linguist/linguist) and is embedded in the binary. Names are not case-sensitive, common synonyms work (`JS`, `py`, `cpp`, `golang`, `bash`), and the total must be 100%.
 
-To add a tool that is not a language, or change a colour, create a `colors.css` next to your `.env`:
+To add a tool that is not a language, or change a colour, create a `colors.css` next to your `.env`. The first name is the one displayed, the others are synonyms:
 
 ```css
-[data-lang="Grist"] { background-color: #16b378; }
+[data-lang="PostgreSQL"], [data-lang="postgres"] { background-color: #336791; }
 ```
 
 The small GitHub icon links to this repository. To remove or replace it, edit [`signature.html.tmpl`](internal/signature/signature.html.tmpl) and rebuild.

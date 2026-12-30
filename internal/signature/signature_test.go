@@ -54,6 +54,12 @@ func TestPalette(t *testing.T) {
 	if err := p.Add(`[data-lang="Grist"] { background-color: #16b378; }`); err != nil || p["grist"].Color != "#16b378" {
 		t.Errorf("custom colour: %v, %v", p["grist"], err)
 	}
+	if err := p.Add(`[data-lang="JavaScript"] { background-color: #000000; }`); err != nil || p["js"] != (Tech{"JavaScript", "#000000"}) {
+		t.Errorf("js after a new colour for JavaScript: %v, %v", p["js"], err)
+	}
+	if err := p.Add(`[data-lang="Grist"], [data-lang="gr"] { background-color: #16b378; }`); err != nil || p["gr"].Name != "Grist" {
+		t.Errorf("custom synonym: %v, %v", p["gr"], err)
+	}
 	if err := p.Add(`.grist { color: green; }`); err == nil {
 		t.Error("a malformed rule was skipped silently")
 	}
@@ -71,7 +77,12 @@ func TestParseStack(t *testing.T) {
 	if got := (Card{Stack: stack}).StackLabel(); got != "Go 45%, Python 30%, Jupyter Notebook 25%" {
 		t.Errorf("got %s", got)
 	}
+	stack, err = ParseStack("Go 45, JS 35, py 10, CPP 5, docker 5", p)
+	if got := (Card{Stack: stack}).StackLabel(); err != nil || got != "Go 45%, JavaScript 35%, Python 10%, C++ 5%, Dockerfile 5%" {
+		t.Errorf("synonyms: got %s, %v", got, err)
+	}
 	for input, want := range map[string]string{
+		"JS 50, node 50":  "JavaScript is listed twice",
 		"":                "cannot read",
 		"Go":              "cannot read",
 		"Go 100, C 0":     "leave it out",

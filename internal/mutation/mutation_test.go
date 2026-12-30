@@ -20,6 +20,7 @@ var mutants = []struct{ name, file, old, new string }{
 	{"plain http photo", "internal/signature/env.go", `u.Scheme == "https"`, "true"},
 	{"stack over or under 100", "internal/signature/stack.go", "total != 100", "false"},
 	{"malformed colour skipped", "internal/signature/stack.go", `len(rules) != strings.Count(css, "{")`, "false"},
+	{"synonym keeps the old colour", "internal/signature/stack.go", "if t == old {", "if t == old && false {"},
 	{"revoked key accepted", "internal/signature/pgp.go", `"r": "revoked", `, ""},
 	{"first of several keys", "internal/signature/pgp.go", "switch len(usable) {", "switch min(len(usable), 1) {"},
 	{"HTML not escaped", "internal/signature/render.go", `"html/template"`, `"text/template"`},
@@ -73,12 +74,13 @@ func TestMutants(t *testing.T) {
 			if err := os.WriteFile(overlay, spec, 0o644); err != nil {
 				t.Fatal(err)
 			}
-			// A mutant that does not compile would look caught.
-			if out, err := gotest("-vet=off", "-overlay", overlay, "-run", "^$", pkg); err != nil {
-				t.Fatalf("does not compile:\n%s", out)
-			}
-			if _, err := gotest("-vet=off", "-overlay", overlay, pkg); err == nil {
+			out, err := gotest("-vet=off", "-overlay", overlay, pkg)
+			switch {
+			case err == nil:
 				t.Error("survived: no test protects this guard")
+			case !strings.Contains(out, "--- FAIL") && !strings.Contains(out, "panic:"):
+				// Not a caught mutant: it does not compile, or go itself failed.
+				t.Errorf("no test ran:\n%s", out)
 			}
 		})
 	}

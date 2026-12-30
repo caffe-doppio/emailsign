@@ -1,163 +1,166 @@
-/* Technology colours, one rule per name. Embedded in the binary at build time.
+/* Technology colours, one rule per technology. Embedded in the binary at build
+   time. The first name is the one displayed, the others are accepted synonyms:
+   Linguist's aliases, then its main file extension when no other language
+   claims it. Added by hand: docker, jupyter, nodejs, tf.
    Source: https://github.com/github-linguist/linguist, lib/linguist/languages.yml
    at ebda35ed17a8c60935e25f0a9845507b1417e479, read on 2026-12-30.
    Copyright (c) 2017 GitHub, Inc., MIT License. */
-[data-lang="1C Enterprise"] { background-color: #814CCC; }
-[data-lang="2-Dimensional Array"] { background-color: #38761D; }
-[data-lang="4D"] { background-color: #004289; }
+[data-lang="1C Enterprise"], [data-lang="bsl"] { background-color: #814CCC; }
+[data-lang="2-Dimensional Array"], [data-lang="2da"] { background-color: #38761D; }
+[data-lang="4D"], [data-lang="4dm"] { background-color: #004289; }
 [data-lang="ABAP"] { background-color: #E8274B; }
-[data-lang="ABAP CDS"] { background-color: #555e25; }
-[data-lang="AGS Script"] { background-color: #B9D9FF; }
+[data-lang="ABAP CDS"], [data-lang="asddls"] { background-color: #555e25; }
+[data-lang="AGS Script"], [data-lang="ags"], [data-lang="asc"] { background-color: #B9D9FF; }
 [data-lang="AIDL"] { background-color: #34EB6B; }
 [data-lang="AL"] { background-color: #3AA2B5; }
-[data-lang="ALGOL"] { background-color: #D1E0DB; }
+[data-lang="ALGOL"], [data-lang="alg"] { background-color: #D1E0DB; }
 [data-lang="AMPL"] { background-color: #E6EFBB; }
-[data-lang="ANTLR"] { background-color: #9DC3FF; }
-[data-lang="API Blueprint"] { background-color: #2ACCA8; }
+[data-lang="ANTLR"], [data-lang="g4"] { background-color: #9DC3FF; }
+[data-lang="API Blueprint"], [data-lang="apib"] { background-color: #2ACCA8; }
 [data-lang="APL"] { background-color: #5A8164; }
-[data-lang="ARM Assembly"] { background-color: #eeeebb; }
-[data-lang="ASP.NET"] { background-color: #9400ff; }
-[data-lang="ATS"] { background-color: #1ac620; }
-[data-lang="ActionScript"] { background-color: #882B0F; }
-[data-lang="Ada"] { background-color: #02f88c; }
-[data-lang="Adblock Filter List"] { background-color: #800000; }
-[data-lang="Adobe Font Metrics"] { background-color: #fa0f00; }
+[data-lang="ARM Assembly"], [data-lang="armasm"], [data-lang="s"] { background-color: #eeeebb; }
+[data-lang="ASP.NET"], [data-lang="asax"], [data-lang="aspx"], [data-lang="aspx-vb"] { background-color: #9400ff; }
+[data-lang="ATS"], [data-lang="ats2"], [data-lang="dats"] { background-color: #1ac620; }
+[data-lang="ActionScript"], [data-lang="actionscript 3"], [data-lang="actionscript3"], [data-lang="as3"] { background-color: #882B0F; }
+[data-lang="Ada"], [data-lang="ada2005"], [data-lang="ada95"] { background-color: #02f88c; }
+[data-lang="Adblock Filter List"], [data-lang="ad block"], [data-lang="ad block filters"], [data-lang="adb"], [data-lang="adblock"] { background-color: #800000; }
+[data-lang="Adobe Font Metrics"], [data-lang="acfm"], [data-lang="adobe composite font metrics"], [data-lang="adobe multiple font metrics"], [data-lang="afm"], [data-lang="amfm"] { background-color: #fa0f00; }
 [data-lang="Agda"] { background-color: #315665; }
-[data-lang="Aiken"] { background-color: #640ff8; }
+[data-lang="Aiken"], [data-lang="ak"] { background-color: #640ff8; }
 [data-lang="Aleo"] { background-color: #154BF9; }
-[data-lang="Alloy"] { background-color: #64C800; }
-[data-lang="Alpine Abuild"] { background-color: #0D597F; }
-[data-lang="Altium Designer"] { background-color: #A89663; }
+[data-lang="Alloy"], [data-lang="als"] { background-color: #64C800; }
+[data-lang="Alpine Abuild"], [data-lang="abuild"], [data-lang="apkbuild"] { background-color: #0D597F; }
+[data-lang="Altium Designer"], [data-lang="altium"], [data-lang="outjob"] { background-color: #A89663; }
 [data-lang="AngelScript"] { background-color: #C7D7DC; }
 [data-lang="Answer Set Programming"] { background-color: #A9CC29; }
 [data-lang="Ant Build System"] { background-color: #A9157E; }
-[data-lang="Antlers"] { background-color: #ff269e; }
-[data-lang="ApacheConf"] { background-color: #d12127; }
+[data-lang="Antlers"], [data-lang="antlers.html"] { background-color: #ff269e; }
+[data-lang="ApacheConf"], [data-lang="aconf"], [data-lang="apache"] { background-color: #d12127; }
 [data-lang="Apex"] { background-color: #1797c0; }
-[data-lang="Apollo Guidance Computer"] { background-color: #0B3D91; }
-[data-lang="AppleScript"] { background-color: #101F1F; }
+[data-lang="Apollo Guidance Computer"], [data-lang="agc"] { background-color: #0B3D91; }
+[data-lang="AppleScript"], [data-lang="apples"], [data-lang="osascript"] { background-color: #101F1F; }
 [data-lang="Arc"] { background-color: #aa2afe; }
-[data-lang="ArkTS"] { background-color: #0080ff; }
-[data-lang="Artistic Style Configuration"] { background-color: #8ea8ff; }
+[data-lang="ArkTS"], [data-lang="ets"] { background-color: #0080ff; }
+[data-lang="Artistic Style Configuration"], [data-lang="astyle"], [data-lang="astylerc"] { background-color: #8ea8ff; }
 [data-lang="AsciiDoc"] { background-color: #73a0c5; }
-[data-lang="AspectJ"] { background-color: #a957b0; }
-[data-lang="Assembly"] { background-color: #6E4C13; }
+[data-lang="AspectJ"], [data-lang="aj"] { background-color: #a957b0; }
+[data-lang="Assembly"], [data-lang="asm"], [data-lang="nasm"] { background-color: #6E4C13; }
 [data-lang="Astro"] { background-color: #ff5a03; }
-[data-lang="Asymptote"] { background-color: #ff0000; }
-[data-lang="Augeas"] { background-color: #9CC134; }
-[data-lang="AutoHotkey"] { background-color: #6594b9; }
-[data-lang="AutoIt"] { background-color: #1C3552; }
-[data-lang="AviSynth"] { background-color: #6C5D95; }
-[data-lang="Avro IDL"] { background-color: #0040FF; }
+[data-lang="Asymptote"], [data-lang="asy"] { background-color: #ff0000; }
+[data-lang="Augeas"], [data-lang="aug"] { background-color: #9CC134; }
+[data-lang="AutoHotkey"], [data-lang="ahk"] { background-color: #6594b9; }
+[data-lang="AutoIt"], [data-lang="au3"], [data-lang="autoit3"], [data-lang="autoitscript"] { background-color: #1C3552; }
+[data-lang="AviSynth"], [data-lang="avisynth+"], [data-lang="avisynthplus"], [data-lang="avs"], [data-lang="avsplus"] { background-color: #6C5D95; }
+[data-lang="Avro IDL"], [data-lang="avdl"] { background-color: #0040FF; }
 [data-lang="Awk"] { background-color: #c30e9b; }
 [data-lang="B"] { background-color: #da7666; }
-[data-lang="B (Formal Method)"] { background-color: #8aa8c5; }
-[data-lang="B4X"] { background-color: #00e4ff; }
+[data-lang="B (Formal Method)"], [data-lang="mch"] { background-color: #8aa8c5; }
+[data-lang="B4X"], [data-lang="basic for android"] { background-color: #00e4ff; }
 [data-lang="BAML"] { background-color: #a855f7; }
 [data-lang="BASIC"] { background-color: #ff0000; }
-[data-lang="BBC BASIC"] { background-color: #004499; }
+[data-lang="BBC BASIC"], [data-lang="bbcbasic"] { background-color: #004499; }
 [data-lang="BBCode"] { background-color: #CAFF42; }
-[data-lang="BIRD2"] { background-color: #b6d7e4; }
+[data-lang="BIRD2"], [data-lang="bird"], [data-lang="bird3"] { background-color: #b6d7e4; }
 [data-lang="BQN"] { background-color: #2b7067; }
-[data-lang="Ballerina"] { background-color: #FF5000; }
-[data-lang="Batchfile"] { background-color: #C1F12E; }
-[data-lang="Beef"] { background-color: #a52f4e; }
-[data-lang="Bend"] { background-color: #8b83b5; }
-[data-lang="Berry"] { background-color: #15A13C; }
-[data-lang="BibTeX"] { background-color: #778899; }
+[data-lang="Ballerina"], [data-lang="bal"] { background-color: #FF5000; }
+[data-lang="Batchfile"], [data-lang="bat"], [data-lang="batch"], [data-lang="dosbatch"], [data-lang="winbatch"] { background-color: #C1F12E; }
+[data-lang="Beef"], [data-lang="bf"] { background-color: #a52f4e; }
+[data-lang="Bend"], [data-lang="bend2"] { background-color: #8b83b5; }
+[data-lang="Berry"], [data-lang="be"] { background-color: #15A13C; }
+[data-lang="BibTeX"], [data-lang="bib"] { background-color: #778899; }
 [data-lang="Bicep"] { background-color: #519aba; }
 [data-lang="Bikeshed"] { background-color: #5562ac; }
 [data-lang="Bison"] { background-color: #6A463F; }
 [data-lang="BitBake"] { background-color: #00bce4; }
 [data-lang="Blade"] { background-color: #f7523f; }
-[data-lang="BlitzBasic"] { background-color: #00FFAE; }
-[data-lang="BlitzMax"] { background-color: #cd6400; }
-[data-lang="Blueprint"] { background-color: #3584E4; }
-[data-lang="Bluespec"] { background-color: #12223c; }
-[data-lang="Bluespec BH"] { background-color: #12223c; }
+[data-lang="BlitzBasic"], [data-lang="b3d"], [data-lang="blitz3d"], [data-lang="blitzplus"], [data-lang="bplus"] { background-color: #00FFAE; }
+[data-lang="BlitzMax"], [data-lang="bmax"], [data-lang="bmx"] { background-color: #cd6400; }
+[data-lang="Blueprint"], [data-lang="blp"] { background-color: #3584E4; }
+[data-lang="Bluespec"], [data-lang="bluespec bsv"], [data-lang="bsv"] { background-color: #12223c; }
+[data-lang="Bluespec BH"], [data-lang="bh"], [data-lang="bluespec classic"] { background-color: #12223c; }
 [data-lang="Boo"] { background-color: #d4bec1; }
-[data-lang="Boogie"] { background-color: #c80fa0; }
+[data-lang="Boogie"], [data-lang="bpl"] { background-color: #c80fa0; }
 [data-lang="Brainfuck"] { background-color: #2F2530; }
 [data-lang="BrighterScript"] { background-color: #66AABB; }
-[data-lang="Brightscript"] { background-color: #662D91; }
+[data-lang="Brightscript"], [data-lang="brs"] { background-color: #662D91; }
 [data-lang="Browserslist"] { background-color: #ffd539; }
 [data-lang="Bru"] { background-color: #F4AA41; }
-[data-lang="BuildStream"] { background-color: #006bff; }
+[data-lang="BuildStream"], [data-lang="bst"] { background-color: #006bff; }
 [data-lang="C"] { background-color: #555555; }
-[data-lang="C#"] { background-color: #7355dd; }
-[data-lang="C++"] { background-color: #f34b7d; }
+[data-lang="C#"], [data-lang="cake"], [data-lang="cakescript"], [data-lang="cs"], [data-lang="csharp"] { background-color: #7355dd; }
+[data-lang="C++"], [data-lang="cpp"] { background-color: #f34b7d; }
 [data-lang="C3"] { background-color: #2563eb; }
-[data-lang="CAP CDS"] { background-color: #0092d1; }
-[data-lang="CLIPS"] { background-color: #00A300; }
-[data-lang="CLLE"] { background-color: #00C0C0; }
+[data-lang="CAP CDS"], [data-lang="cds"] { background-color: #0092d1; }
+[data-lang="CLIPS"], [data-lang="clp"] { background-color: #00A300; }
+[data-lang="CLLE"], [data-lang="control language"], [data-lang="ile cl"] { background-color: #00C0C0; }
 [data-lang="CMake"] { background-color: #DA3434; }
-[data-lang="COLLADA"] { background-color: #F1A42B; }
+[data-lang="COLLADA"], [data-lang="dae"] { background-color: #F1A42B; }
 [data-lang="CQL"] { background-color: #006091; }
 [data-lang="CSON"] { background-color: #244776; }
 [data-lang="CSS"] { background-color: #663399; }
 [data-lang="CSV"] { background-color: #237346; }
 [data-lang="CUE"] { background-color: #5886E1; }
-[data-lang="CWeb"] { background-color: #00007a; }
-[data-lang="Cabal Config"] { background-color: #483465; }
-[data-lang="Caddyfile"] { background-color: #22b638; }
-[data-lang="Cadence"] { background-color: #00ef8b; }
+[data-lang="CWeb"], [data-lang="w"] { background-color: #00007a; }
+[data-lang="Cabal Config"], [data-lang="cabal"] { background-color: #483465; }
+[data-lang="Caddyfile"], [data-lang="caddy"] { background-color: #22b638; }
+[data-lang="Cadence"], [data-lang="cdc"] { background-color: #00ef8b; }
 [data-lang="Cairo"] { background-color: #ff4a48; }
 [data-lang="Cairo Zero"] { background-color: #ff4a48; }
-[data-lang="CameLIGO"] { background-color: #3be133; }
-[data-lang="Cangjie"] { background-color: #00868B; }
-[data-lang="Cap'n Proto"] { background-color: #c42727; }
+[data-lang="CameLIGO"], [data-lang="mligo"] { background-color: #3be133; }
+[data-lang="Cangjie"], [data-lang="cj"] { background-color: #00868B; }
+[data-lang="Cap'n Proto"], [data-lang="capnp"] { background-color: #c42727; }
 [data-lang="Carbon"] { background-color: #222222; }
 [data-lang="Cedar"] { background-color: #51732F; }
 [data-lang="Ceylon"] { background-color: #dfa535; }
-[data-lang="Chapel"] { background-color: #8dc63f; }
-[data-lang="ChucK"] { background-color: #3f8000; }
+[data-lang="Chapel"], [data-lang="chpl"] { background-color: #8dc63f; }
+[data-lang="ChucK"], [data-lang="ck"] { background-color: #3f8000; }
 [data-lang="Circom"] { background-color: #707575; }
 [data-lang="Cirru"] { background-color: #ccccff; }
-[data-lang="Clarion"] { background-color: #db901e; }
-[data-lang="Clarity"] { background-color: #5546ff; }
-[data-lang="Classic ASP"] { background-color: #6a40fd; }
-[data-lang="Clean"] { background-color: #3F85AF; }
+[data-lang="Clarion"], [data-lang="clw"] { background-color: #db901e; }
+[data-lang="Clarity"], [data-lang="clar"] { background-color: #5546ff; }
+[data-lang="Classic ASP"], [data-lang="asp"] { background-color: #6a40fd; }
+[data-lang="Clean"], [data-lang="icl"] { background-color: #3F85AF; }
 [data-lang="Click"] { background-color: #E4E6F3; }
-[data-lang="Clojure"] { background-color: #db5855; }
-[data-lang="Closure Templates"] { background-color: #0d948f; }
+[data-lang="Clojure"], [data-lang="clj"] { background-color: #db5855; }
+[data-lang="Closure Templates"], [data-lang="soy"] { background-color: #0d948f; }
 [data-lang="Cloud Firestore Security Rules"] { background-color: #FFA000; }
 [data-lang="Clue"] { background-color: #0009b5; }
-[data-lang="CodeQL"] { background-color: #140f46; }
-[data-lang="CoffeeScript"] { background-color: #244776; }
-[data-lang="ColdFusion"] { background-color: #ed2cd6; }
-[data-lang="ColdFusion CFC"] { background-color: #ed2cd6; }
-[data-lang="Common Lisp"] { background-color: #3fb68b; }
-[data-lang="Common Workflow Language"] { background-color: #B5314C; }
+[data-lang="CodeQL"], [data-lang="ql"] { background-color: #140f46; }
+[data-lang="CoffeeScript"], [data-lang="coffee"], [data-lang="coffee-script"] { background-color: #244776; }
+[data-lang="ColdFusion"], [data-lang="cfm"], [data-lang="cfml"], [data-lang="coldfusion html"] { background-color: #ed2cd6; }
+[data-lang="ColdFusion CFC"], [data-lang="cfc"] { background-color: #ed2cd6; }
+[data-lang="Common Lisp"], [data-lang="lisp"] { background-color: #3fb68b; }
+[data-lang="Common Workflow Language"], [data-lang="cwl"] { background-color: #B5314C; }
 [data-lang="Compact"] { background-color: #3d6bfc; }
-[data-lang="Component Pascal"] { background-color: #B0CE4E; }
-[data-lang="Cooklang"] { background-color: #E15A29; }
-[data-lang="Crystal"] { background-color: #000100; }
-[data-lang="Csound"] { background-color: #1a1a1a; }
-[data-lang="Csound Document"] { background-color: #1a1a1a; }
-[data-lang="Csound Score"] { background-color: #1a1a1a; }
-[data-lang="Cuda"] { background-color: #3A4E3A; }
+[data-lang="Component Pascal"], [data-lang="cp"] { background-color: #B0CE4E; }
+[data-lang="Cooklang"], [data-lang="cook"] { background-color: #E15A29; }
+[data-lang="Crystal"], [data-lang="cr"] { background-color: #000100; }
+[data-lang="Csound"], [data-lang="csound-orc"], [data-lang="orc"] { background-color: #1a1a1a; }
+[data-lang="Csound Document"], [data-lang="csd"], [data-lang="csound-csd"] { background-color: #1a1a1a; }
+[data-lang="Csound Score"], [data-lang="csound-sco"], [data-lang="sco"] { background-color: #1a1a1a; }
+[data-lang="Cuda"], [data-lang="cu"] { background-color: #3A4E3A; }
 [data-lang="Curry"] { background-color: #531242; }
 [data-lang="Cylc"] { background-color: #00b3fd; }
-[data-lang="Cypher"] { background-color: #34c0eb; }
-[data-lang="Cython"] { background-color: #fedf5b; }
-[data-lang="D"] { background-color: #ba595e; }
-[data-lang="D2"] { background-color: #526ee8; }
-[data-lang="DAX"] { background-color: #F7E17C; }
-[data-lang="DM"] { background-color: #447265; }
-[data-lang="Dafny"] { background-color: #FFEC25; }
-[data-lang="Darcs Patch"] { background-color: #8eff23; }
+[data-lang="Cypher"], [data-lang="cyp"] { background-color: #34c0eb; }
+[data-lang="Cython"], [data-lang="pyrex"], [data-lang="pyx"] { background-color: #fedf5b; }
+[data-lang="D"], [data-lang="dlang"] { background-color: #ba595e; }
+[data-lang="D2"], [data-lang="d2lang"] { background-color: #526ee8; }
+[data-lang="DAX"], [data-lang="data analysis expressions"] { background-color: #F7E17C; }
+[data-lang="DM"], [data-lang="byond"] { background-color: #447265; }
+[data-lang="Dafny"], [data-lang="dfy"] { background-color: #FFEC25; }
+[data-lang="Darcs Patch"], [data-lang="darcspatch"], [data-lang="dpatch"] { background-color: #8eff23; }
 [data-lang="Dart"] { background-color: #00B4AB; }
-[data-lang="Daslang"] { background-color: #d3d3d3; }
-[data-lang="DataFlex"] { background-color: #ff5f1f; }
-[data-lang="DataWeave"] { background-color: #003a52; }
+[data-lang="Daslang"], [data-lang="das"] { background-color: #d3d3d3; }
+[data-lang="DataFlex"], [data-lang="pkg"] { background-color: #ff5f1f; }
+[data-lang="DataWeave"], [data-lang="dwl"] { background-color: #003a52; }
 [data-lang="Debian Package Control File"] { background-color: #D70751; }
 [data-lang="DenizenScript"] { background-color: #FBEE96; }
-[data-lang="Device Modeling Language"] { background-color: #0068B5; }
+[data-lang="Device Modeling Language"], [data-lang="dml"] { background-color: #0068B5; }
 [data-lang="Dhall"] { background-color: #dfafff; }
-[data-lang="DirectX 3D File"] { background-color: #aace60; }
-[data-lang="Dockerfile"] { background-color: #384d54; }
-[data-lang="Dogescript"] { background-color: #cca760; }
-[data-lang="Dotenv"] { background-color: #e5d559; }
+[data-lang="DirectX 3D File"], [data-lang="x"] { background-color: #aace60; }
+[data-lang="Dockerfile"], [data-lang="containerfile"], [data-lang="docker"] { background-color: #384d54; }
+[data-lang="Dogescript"], [data-lang="djs"] { background-color: #cca760; }
+[data-lang="Dotenv"], [data-lang="env"] { background-color: #e5d559; }
 [data-lang="Dune"] { background-color: #89421e; }
 [data-lang="Dylan"] { background-color: #6c616e; }
 [data-lang="E"] { background-color: #ccce35; }
@@ -165,143 +168,143 @@
 [data-lang="ECLiPSe"] { background-color: #001d9d; }
 [data-lang="EJS"] { background-color: #a91e50; }
 [data-lang="EQ"] { background-color: #a78649; }
-[data-lang="Earthly"] { background-color: #2af0ff; }
+[data-lang="Earthly"], [data-lang="earthfile"] { background-color: #2af0ff; }
 [data-lang="EasyCrypt"] { background-color: #2a5db0; }
-[data-lang="Easybuild"] { background-color: #069406; }
-[data-lang="Ecere Projects"] { background-color: #913960; }
-[data-lang="Ecmarkup"] { background-color: #eb8131; }
+[data-lang="Easybuild"], [data-lang="eb"] { background-color: #069406; }
+[data-lang="Ecere Projects"], [data-lang="epj"] { background-color: #913960; }
+[data-lang="Ecmarkup"], [data-lang="ecmarkdown"] { background-color: #eb8131; }
 [data-lang="Edge"] { background-color: #0dffe0; }
-[data-lang="EdgeQL"] { background-color: #31A7FF; }
-[data-lang="EditorConfig"] { background-color: #fff1f2; }
+[data-lang="EdgeQL"], [data-lang="esdl"] { background-color: #31A7FF; }
+[data-lang="EditorConfig"], [data-lang="editor-config"] { background-color: #fff1f2; }
 [data-lang="Eiffel"] { background-color: #4d6977; }
-[data-lang="Elixir"] { background-color: #8847B9; }
+[data-lang="Elixir"], [data-lang="ex"] { background-color: #8847B9; }
 [data-lang="Elm"] { background-color: #60B5CC; }
-[data-lang="Elvish"] { background-color: #55BB55; }
+[data-lang="Elvish"], [data-lang="elv"] { background-color: #55BB55; }
 [data-lang="Elvish Transcript"] { background-color: #55BB55; }
-[data-lang="Emacs Lisp"] { background-color: #c065db; }
-[data-lang="EmberScript"] { background-color: #FFF4F3; }
-[data-lang="Erlang"] { background-color: #B83998; }
+[data-lang="Emacs Lisp"], [data-lang="cask"], [data-lang="eask"], [data-lang="el"], [data-lang="elisp"], [data-lang="emacs"], [data-lang="lisp data"] { background-color: #c065db; }
+[data-lang="EmberScript"], [data-lang="em"] { background-color: #FFF4F3; }
+[data-lang="Erlang"], [data-lang="erl"] { background-color: #B83998; }
 [data-lang="Euphoria"] { background-color: #FF790B; }
-[data-lang="F#"] { background-color: #b845fc; }
-[data-lang="F*"] { background-color: #572e30; }
-[data-lang="FIGlet Font"] { background-color: #FFDDBB; }
-[data-lang="FIRRTL"] { background-color: #2f632f; }
-[data-lang="FLUX"] { background-color: #88ccff; }
+[data-lang="F#"], [data-lang="fs"], [data-lang="fsharp"] { background-color: #b845fc; }
+[data-lang="F*"], [data-lang="fst"], [data-lang="fstar"] { background-color: #572e30; }
+[data-lang="FIGlet Font"], [data-lang="figfont"], [data-lang="flf"] { background-color: #FFDDBB; }
+[data-lang="FIRRTL"], [data-lang="fir"] { background-color: #2f632f; }
+[data-lang="FLUX"], [data-lang="fx"] { background-color: #88ccff; }
 [data-lang="FPP"] { background-color: #d37327; }
 [data-lang="Factor"] { background-color: #636746; }
-[data-lang="Fancy"] { background-color: #7b9db4; }
-[data-lang="Fantom"] { background-color: #14253c; }
-[data-lang="Faust"] { background-color: #c37240; }
-[data-lang="Fennel"] { background-color: #fff3d7; }
+[data-lang="Fancy"], [data-lang="fy"] { background-color: #7b9db4; }
+[data-lang="Fantom"], [data-lang="fan"] { background-color: #14253c; }
+[data-lang="Faust"], [data-lang="dsp"] { background-color: #c37240; }
+[data-lang="Fennel"], [data-lang="fnl"] { background-color: #fff3d7; }
 [data-lang="Filebench WML"] { background-color: #F6B900; }
-[data-lang="FlatBuffers"] { background-color: #ed284a; }
+[data-lang="FlatBuffers"], [data-lang="fbs"] { background-color: #ed284a; }
 [data-lang="Flix"] { background-color: #d44a45; }
 [data-lang="Fluent"] { background-color: #ffcc33; }
-[data-lang="Forth"] { background-color: #341708; }
+[data-lang="Forth"], [data-lang="fth"] { background-color: #341708; }
 [data-lang="Fortran"] { background-color: #4d41b1; }
-[data-lang="Fortran Free Form"] { background-color: #4d41b1; }
-[data-lang="FreeBASIC"] { background-color: #141AC9; }
-[data-lang="FreeMarker"] { background-color: #0050b2; }
-[data-lang="Frege"] { background-color: #00cafe; }
-[data-lang="Futhark"] { background-color: #5f021f; }
+[data-lang="Fortran Free Form"], [data-lang="f90"] { background-color: #4d41b1; }
+[data-lang="FreeBASIC"], [data-lang="bi"], [data-lang="fb"] { background-color: #141AC9; }
+[data-lang="FreeMarker"], [data-lang="ftl"] { background-color: #0050b2; }
+[data-lang="Frege"], [data-lang="fr"] { background-color: #00cafe; }
+[data-lang="Futhark"], [data-lang="fut"] { background-color: #5f021f; }
 [data-lang="G-code"] { background-color: #D08CF2; }
 [data-lang="GAML"] { background-color: #FFC766; }
-[data-lang="GAMS"] { background-color: #f49a22; }
+[data-lang="GAMS"], [data-lang="gms"] { background-color: #f49a22; }
 [data-lang="GAP"] { background-color: #0000cc; }
 [data-lang="GCC Machine Description"] { background-color: #FFCFAB; }
-[data-lang="GDScript"] { background-color: #355570; }
+[data-lang="GDScript"], [data-lang="gd"] { background-color: #355570; }
 [data-lang="GDShader"] { background-color: #478CBF; }
-[data-lang="GEDCOM"] { background-color: #003058; }
+[data-lang="GEDCOM"], [data-lang="ged"] { background-color: #003058; }
 [data-lang="GLSL"] { background-color: #5686a5; }
 [data-lang="GSC"] { background-color: #FF6800; }
-[data-lang="Game Maker Language"] { background-color: #71b417; }
+[data-lang="Game Maker Language"], [data-lang="gml"] { background-color: #71b417; }
 [data-lang="Gemfile.lock"] { background-color: #701516; }
-[data-lang="Gemini"] { background-color: #ff6900; }
-[data-lang="Genero 4gl"] { background-color: #63408e; }
-[data-lang="Genero per"] { background-color: #d8df39; }
+[data-lang="Gemini"], [data-lang="gemtext"], [data-lang="gmi"] { background-color: #ff6900; }
+[data-lang="Genero 4gl"], [data-lang="4gl"] { background-color: #63408e; }
+[data-lang="Genero per"], [data-lang="per"] { background-color: #d8df39; }
 [data-lang="Genie"] { background-color: #fb855d; }
-[data-lang="Genshi"] { background-color: #951531; }
-[data-lang="Gentoo Ebuild"] { background-color: #9400ff; }
-[data-lang="Gentoo Eclass"] { background-color: #9400ff; }
-[data-lang="Gerber Image"] { background-color: #d20b00; }
-[data-lang="Gherkin"] { background-color: #5B2063; }
-[data-lang="Git Attributes"] { background-color: #F44D27; }
-[data-lang="Git Commit"] { background-color: #F44D27; }
-[data-lang="Git Config"] { background-color: #F44D27; }
-[data-lang="Git Revision List"] { background-color: #F44D27; }
+[data-lang="Genshi"], [data-lang="kid"], [data-lang="xml+genshi"], [data-lang="xml+kid"] { background-color: #951531; }
+[data-lang="Gentoo Ebuild"], [data-lang="ebuild"] { background-color: #9400ff; }
+[data-lang="Gentoo Eclass"], [data-lang="eclass"] { background-color: #9400ff; }
+[data-lang="Gerber Image"], [data-lang="gbr"], [data-lang="rs-274x"] { background-color: #d20b00; }
+[data-lang="Gherkin"], [data-lang="cucumber"], [data-lang="feature"] { background-color: #5B2063; }
+[data-lang="Git Attributes"], [data-lang="gitattributes"] { background-color: #F44D27; }
+[data-lang="Git Commit"], [data-lang="commit"] { background-color: #F44D27; }
+[data-lang="Git Config"], [data-lang="gitconfig"], [data-lang="gitmodules"] { background-color: #F44D27; }
+[data-lang="Git Revision List"], [data-lang="git blame ignore revs"] { background-color: #F44D27; }
 [data-lang="Gleam"] { background-color: #ffaff3; }
-[data-lang="Glimmer JS"] { background-color: #F5835F; }
-[data-lang="Glimmer TS"] { background-color: #3178c6; }
-[data-lang="Glyph"] { background-color: #c1ac7f; }
-[data-lang="Gno"] { background-color: #226c57; }
-[data-lang="Gnuplot"] { background-color: #f0a9f0; }
-[data-lang="Go"] { background-color: #00ADD8; }
-[data-lang="Go Checksums"] { background-color: #00ADD8; }
-[data-lang="Go Module"] { background-color: #00ADD8; }
-[data-lang="Go Template"] { background-color: #00ADD8; }
-[data-lang="Go Workspace"] { background-color: #00ADD8; }
-[data-lang="Godot Resource"] { background-color: #355570; }
+[data-lang="Glimmer JS"], [data-lang="gjs"] { background-color: #F5835F; }
+[data-lang="Glimmer TS"], [data-lang="gts"] { background-color: #3178c6; }
+[data-lang="Glyph"], [data-lang="glf"] { background-color: #c1ac7f; }
+[data-lang="Gno"], [data-lang="gnolang"] { background-color: #226c57; }
+[data-lang="Gnuplot"], [data-lang="gp"] { background-color: #f0a9f0; }
+[data-lang="Go"], [data-lang="golang"] { background-color: #00ADD8; }
+[data-lang="Go Checksums"], [data-lang="go sum"], [data-lang="go work sum"], [data-lang="go.sum"], [data-lang="go.work.sum"] { background-color: #00ADD8; }
+[data-lang="Go Module"], [data-lang="go mod"], [data-lang="go.mod"] { background-color: #00ADD8; }
+[data-lang="Go Template"], [data-lang="gohtml"], [data-lang="gotmpl"] { background-color: #00ADD8; }
+[data-lang="Go Workspace"], [data-lang="go work"], [data-lang="go.work"] { background-color: #00ADD8; }
+[data-lang="Godot Resource"], [data-lang="gdnlib"] { background-color: #355570; }
 [data-lang="Golo"] { background-color: #88562A; }
 [data-lang="Goose"] { background-color: #40E0D0; }
 [data-lang="Gosu"] { background-color: #82937f; }
 [data-lang="Grace"] { background-color: #615f8b; }
 [data-lang="Gradle"] { background-color: #02303a; }
-[data-lang="Gradle Kotlin DSL"] { background-color: #02303a; }
-[data-lang="Grammatical Framework"] { background-color: #ff0000; }
+[data-lang="Gradle Kotlin DSL"], [data-lang="gradle.kts"] { background-color: #02303a; }
+[data-lang="Grammatical Framework"], [data-lang="gf"] { background-color: #ff0000; }
 [data-lang="GraphQL"] { background-color: #e10098; }
-[data-lang="Graphviz (DOT)"] { background-color: #2596be; }
+[data-lang="Graphviz (DOT)"], [data-lang="dot"] { background-color: #2596be; }
 [data-lang="Groovy"] { background-color: #4298b8; }
-[data-lang="Groovy Server Pages"] { background-color: #4298b8; }
-[data-lang="GtkRC"] { background-color: #7fe719; }
-[data-lang="HAProxy"] { background-color: #106da9; }
-[data-lang="HCL"] { background-color: #844FBA; }
+[data-lang="Groovy Server Pages"], [data-lang="gsp"], [data-lang="java server page"] { background-color: #4298b8; }
+[data-lang="GtkRC"], [data-lang="gtk"], [data-lang="gtk 1"], [data-lang="gtk 2"] { background-color: #7fe719; }
+[data-lang="HAProxy"], [data-lang="cfg"] { background-color: #106da9; }
+[data-lang="HCL"], [data-lang="hashicorp configuration language"], [data-lang="opentofu"], [data-lang="terraform"], [data-lang="tf"] { background-color: #844FBA; }
 [data-lang="HIP"] { background-color: #4F3A4F; }
 [data-lang="HLASM"] { background-color: #2ba84a; }
 [data-lang="HLSL"] { background-color: #aace60; }
 [data-lang="HOCON"] { background-color: #9ff8ee; }
-[data-lang="HTML"] { background-color: #e34c26; }
-[data-lang="HTML+ECR"] { background-color: #2e1052; }
-[data-lang="HTML+EEX"] { background-color: #6e4a7e; }
-[data-lang="HTML+ERB"] { background-color: #701516; }
-[data-lang="HTML+PHP"] { background-color: #4f5d95; }
-[data-lang="HTML+Razor"] { background-color: #512be4; }
+[data-lang="HTML"], [data-lang="xhtml"] { background-color: #e34c26; }
+[data-lang="HTML+ECR"], [data-lang="ecr"] { background-color: #2e1052; }
+[data-lang="HTML+EEX"], [data-lang="eex"], [data-lang="heex"], [data-lang="html.eex"], [data-lang="leex"] { background-color: #6e4a7e; }
+[data-lang="HTML+ERB"], [data-lang="erb"], [data-lang="html+ruby"], [data-lang="rhtml"] { background-color: #701516; }
+[data-lang="HTML+PHP"], [data-lang="phtml"] { background-color: #4f5d95; }
+[data-lang="HTML+Razor"], [data-lang="cshtml"], [data-lang="razor"] { background-color: #512be4; }
 [data-lang="HTTP"] { background-color: #005C9C; }
 [data-lang="HXML"] { background-color: #f68712; }
 [data-lang="Hack"] { background-color: #878787; }
 [data-lang="Haml"] { background-color: #ece2a9; }
-[data-lang="Handlebars"] { background-color: #f7931e; }
-[data-lang="Harbour"] { background-color: #0e60e3; }
-[data-lang="Hare"] { background-color: #9d7424; }
-[data-lang="Haskell"] { background-color: #5e5086; }
-[data-lang="Haxe"] { background-color: #df7900; }
+[data-lang="Handlebars"], [data-lang="hbs"], [data-lang="htmlbars"] { background-color: #f7931e; }
+[data-lang="Harbour"], [data-lang="hb"] { background-color: #0e60e3; }
+[data-lang="Hare"], [data-lang="ha"] { background-color: #9d7424; }
+[data-lang="Haskell"], [data-lang="hs"] { background-color: #5e5086; }
+[data-lang="Haxe"], [data-lang="hx"] { background-color: #df7900; }
 [data-lang="HiveQL"] { background-color: #dce200; }
-[data-lang="HolyC"] { background-color: #ffefaf; }
-[data-lang="Hosts File"] { background-color: #308888; }
+[data-lang="HolyC"], [data-lang="hc"] { background-color: #ffefaf; }
+[data-lang="Hosts File"], [data-lang="hosts"] { background-color: #308888; }
 [data-lang="Hurl"] { background-color: #FF0288; }
-[data-lang="Hy"] { background-color: #7790B2; }
-[data-lang="IDL"] { background-color: #a3522f; }
-[data-lang="IGOR Pro"] { background-color: #0000cc; }
-[data-lang="IL Assembly"] { background-color: #512BD4; }
-[data-lang="INI"] { background-color: #d1dbe0; }
+[data-lang="Hy"], [data-lang="hylang"] { background-color: #7790B2; }
+[data-lang="IDL"], [data-lang="pro"] { background-color: #a3522f; }
+[data-lang="IGOR Pro"], [data-lang="igor"], [data-lang="igorpro"], [data-lang="ipf"] { background-color: #0000cc; }
+[data-lang="IL Assembly"], [data-lang="il"], [data-lang="ilasm"], [data-lang="msil"] { background-color: #512BD4; }
+[data-lang="INI"], [data-lang="conf"], [data-lang="dosini"] { background-color: #d1dbe0; }
 [data-lang="ISPC"] { background-color: #2D68B1; }
-[data-lang="Idris"] { background-color: #b30000; }
-[data-lang="Ignore List"] { background-color: #000000; }
-[data-lang="ImHex Pattern Language"] { background-color: #3a6be0; }
-[data-lang="ImageJ Macro"] { background-color: #99AAFF; }
+[data-lang="Idris"], [data-lang="idr"] { background-color: #b30000; }
+[data-lang="Ignore List"], [data-lang="git-ignore"], [data-lang="gitignore"], [data-lang="ignore"] { background-color: #000000; }
+[data-lang="ImHex Pattern Language"], [data-lang="hexpat"], [data-lang="imhex"], [data-lang="imhexpatternlanguage"], [data-lang="imhexpl"] { background-color: #3a6be0; }
+[data-lang="ImageJ Macro"], [data-lang="ijm"] { background-color: #99AAFF; }
 [data-lang="Imba"] { background-color: #16cec6; }
-[data-lang="Indent Profile"] { background-color: #54463a; }
-[data-lang="Inno Setup"] { background-color: #264b99; }
+[data-lang="Indent Profile"], [data-lang="indent"] { background-color: #54463a; }
+[data-lang="Inno Setup"], [data-lang="iss"] { background-color: #264b99; }
 [data-lang="Io"] { background-color: #a9188d; }
-[data-lang="Ioke"] { background-color: #078193; }
-[data-lang="Isabelle"] { background-color: #FEFE00; }
+[data-lang="Ioke"], [data-lang="ik"] { background-color: #078193; }
+[data-lang="Isabelle"], [data-lang="thy"] { background-color: #FEFE00; }
 [data-lang="Isabelle ROOT"] { background-color: #FEFE00; }
-[data-lang="J"] { background-color: #9EEDFF; }
+[data-lang="J"], [data-lang="ijs"] { background-color: #9EEDFF; }
 [data-lang="JAR Manifest"] { background-color: #b07219; }
-[data-lang="JASS"] { background-color: #FF0303; }
+[data-lang="JASS"], [data-lang="jass2"] { background-color: #FF0303; }
 [data-lang="JCL"] { background-color: #d90e09; }
 [data-lang="JFlex"] { background-color: #DBCA00; }
-[data-lang="JSON"] { background-color: #292929; }
-[data-lang="JSON with Comments"] { background-color: #292929; }
+[data-lang="JSON"], [data-lang="geojson"], [data-lang="jsonl"], [data-lang="sarif"], [data-lang="topojson"] { background-color: #292929; }
+[data-lang="JSON with Comments"], [data-lang="jsonc"] { background-color: #292929; }
 [data-lang="JSON5"] { background-color: #267CB9; }
 [data-lang="JSONLD"] { background-color: #0c479c; }
 [data-lang="JSONiq"] { background-color: #40d47e; }
@@ -310,245 +313,245 @@
 [data-lang="Janet"] { background-color: #0886a5; }
 [data-lang="Jasmin"] { background-color: #d03600; }
 [data-lang="Java"] { background-color: #b07219; }
-[data-lang="Java Properties"] { background-color: #2A6277; }
-[data-lang="Java Server Pages"] { background-color: #2A6277; }
-[data-lang="Java Template Engine"] { background-color: #2A6277; }
-[data-lang="JavaScript"] { background-color: #f1e05a; }
-[data-lang="JavaScript+ERB"] { background-color: #f1e05a; }
-[data-lang="Jest Snapshot"] { background-color: #15c213; }
-[data-lang="JetBrains MPS"] { background-color: #21D789; }
-[data-lang="Jinja"] { background-color: #a52a22; }
+[data-lang="Java Properties"], [data-lang="properties"] { background-color: #2A6277; }
+[data-lang="Java Server Pages"], [data-lang="jsp"] { background-color: #2A6277; }
+[data-lang="Java Template Engine"], [data-lang="jte"] { background-color: #2A6277; }
+[data-lang="JavaScript"], [data-lang="js"], [data-lang="node"], [data-lang="nodejs"] { background-color: #f1e05a; }
+[data-lang="JavaScript+ERB"], [data-lang="js.erb"] { background-color: #f1e05a; }
+[data-lang="Jest Snapshot"], [data-lang="snap"] { background-color: #15c213; }
+[data-lang="JetBrains MPS"], [data-lang="mps"] { background-color: #21D789; }
+[data-lang="Jinja"], [data-lang="django"], [data-lang="html+django"], [data-lang="html+jinja"], [data-lang="htmldjango"] { background-color: #a52a22; }
 [data-lang="Jison"] { background-color: #56b3cb; }
-[data-lang="Jison Lex"] { background-color: #56b3cb; }
-[data-lang="Jolie"] { background-color: #843179; }
+[data-lang="Jison Lex"], [data-lang="jisonlex"] { background-color: #56b3cb; }
+[data-lang="Jolie"], [data-lang="ol"] { background-color: #843179; }
 [data-lang="Jsonnet"] { background-color: #0064bd; }
-[data-lang="Julia"] { background-color: #a270ba; }
+[data-lang="Julia"], [data-lang="jl"] { background-color: #a270ba; }
 [data-lang="Julia REPL"] { background-color: #a270ba; }
-[data-lang="Jupyter Notebook"] { background-color: #DA5B0B; }
-[data-lang="Just"] { background-color: #384d54; }
+[data-lang="Jupyter Notebook"], [data-lang="ipynb"], [data-lang="ipython notebook"], [data-lang="jupyter"] { background-color: #DA5B0B; }
+[data-lang="Just"], [data-lang="justfile"] { background-color: #384d54; }
 [data-lang="KCL"] { background-color: #7ABABF; }
 [data-lang="KDL"] { background-color: #ffb3b3; }
 [data-lang="KFramework"] { background-color: #4195c5; }
 [data-lang="KRL"] { background-color: #28430A; }
-[data-lang="Kaitai Struct"] { background-color: #773b37; }
-[data-lang="KakouneScript"] { background-color: #6f8042; }
+[data-lang="Kaitai Struct"], [data-lang="ksy"] { background-color: #773b37; }
+[data-lang="KakouneScript"], [data-lang="kak"], [data-lang="kakscript"] { background-color: #6f8042; }
 [data-lang="KerML"] { background-color: #5C6BC0; }
-[data-lang="KerboScript"] { background-color: #41adf0; }
-[data-lang="KiCad Layout"] { background-color: #2f4aab; }
-[data-lang="KiCad Legacy Layout"] { background-color: #2f4aab; }
-[data-lang="KiCad Schematic"] { background-color: #2f4aab; }
-[data-lang="KoLmafia ASH"] { background-color: #B9D9B9; }
-[data-lang="Koka"] { background-color: #215166; }
-[data-lang="Kotlin"] { background-color: #A97BFF; }
+[data-lang="KerboScript"], [data-lang="ks"] { background-color: #41adf0; }
+[data-lang="KiCad Layout"], [data-lang="kicad_pcb"], [data-lang="pcbnew"] { background-color: #2f4aab; }
+[data-lang="KiCad Legacy Layout"], [data-lang="brd"] { background-color: #2f4aab; }
+[data-lang="KiCad Schematic"], [data-lang="eeschema schematic"], [data-lang="kicad_sch"] { background-color: #2f4aab; }
+[data-lang="KoLmafia ASH"], [data-lang="ash"] { background-color: #B9D9B9; }
+[data-lang="Koka"], [data-lang="kk"] { background-color: #215166; }
+[data-lang="Kotlin"], [data-lang="kt"] { background-color: #A97BFF; }
 [data-lang="LFE"] { background-color: #4C3023; }
-[data-lang="LLVM"] { background-color: #185619; }
-[data-lang="LLVM TableGen"] { background-color: #6E8B3D; }
-[data-lang="LOLCODE"] { background-color: #cc9900; }
+[data-lang="LLVM"], [data-lang="ll"] { background-color: #185619; }
+[data-lang="LLVM TableGen"], [data-lang="tablegen"], [data-lang="td"] { background-color: #6E8B3D; }
+[data-lang="LOLCODE"], [data-lang="lol"] { background-color: #cc9900; }
 [data-lang="LSL"] { background-color: #3d9970; }
-[data-lang="LabVIEW"] { background-color: #fede06; }
+[data-lang="LabVIEW"], [data-lang="lvproj"] { background-color: #fede06; }
 [data-lang="Lambdapi"] { background-color: #8027a3; }
 [data-lang="Langium"] { background-color: #2c8c87; }
 [data-lang="Lark"] { background-color: #2980B9; }
-[data-lang="Lasso"] { background-color: #999999; }
+[data-lang="Lasso"], [data-lang="lassoscript"] { background-color: #999999; }
 [data-lang="Latte"] { background-color: #f2a542; }
 [data-lang="Lean"] { background-color: #3d6ac9; }
 [data-lang="Leo"] { background-color: #C4FFC2; }
-[data-lang="Less"] { background-color: #1d365d; }
-[data-lang="Lex"] { background-color: #DBCA00; }
-[data-lang="LigoLANG"] { background-color: #0e74ff; }
-[data-lang="LilyPond"] { background-color: #9ccc7c; }
+[data-lang="Less"], [data-lang="less-css"] { background-color: #1d365d; }
+[data-lang="Lex"], [data-lang="flex"] { background-color: #DBCA00; }
+[data-lang="LigoLANG"], [data-lang="ligo"] { background-color: #0e74ff; }
+[data-lang="LilyPond"], [data-lang="ly"] { background-color: #9ccc7c; }
 [data-lang="Liquid"] { background-color: #67b8de; }
-[data-lang="Liquidsoap"] { background-color: #990066; }
-[data-lang="Literate Agda"] { background-color: #315665; }
-[data-lang="Literate CoffeeScript"] { background-color: #244776; }
-[data-lang="Literate Haskell"] { background-color: #5e5086; }
-[data-lang="LiveCode Script"] { background-color: #0c5ba5; }
-[data-lang="LiveScript"] { background-color: #499886; }
+[data-lang="Liquidsoap"], [data-lang="liq"] { background-color: #990066; }
+[data-lang="Literate Agda"], [data-lang="lagda"] { background-color: #315665; }
+[data-lang="Literate CoffeeScript"], [data-lang="litcoffee"] { background-color: #244776; }
+[data-lang="Literate Haskell"], [data-lang="lhaskell"], [data-lang="lhs"] { background-color: #5e5086; }
+[data-lang="LiveCode Script"], [data-lang="livecodescript"] { background-color: #0c5ba5; }
+[data-lang="LiveScript"], [data-lang="live-script"], [data-lang="ls"] { background-color: #499886; }
 [data-lang="Lobster"] { background-color: #f95428; }
-[data-lang="Logtalk"] { background-color: #295b9a; }
-[data-lang="LookML"] { background-color: #652B81; }
+[data-lang="Logtalk"], [data-lang="lgt"] { background-color: #295b9a; }
+[data-lang="LookML"], [data-lang="lkml"] { background-color: #652B81; }
 [data-lang="Lua"] { background-color: #000080; }
 [data-lang="Luau"] { background-color: #00A2FF; }
-[data-lang="M3U"] { background-color: #179C7D; }
-[data-lang="MATLAB"] { background-color: #e16737; }
+[data-lang="M3U"], [data-lang="hls playlist"], [data-lang="m3u playlist"] { background-color: #179C7D; }
+[data-lang="MATLAB"], [data-lang="octave"] { background-color: #e16737; }
 [data-lang="MAXScript"] { background-color: #00a6a6; }
 [data-lang="MDX"] { background-color: #fcb32c; }
 [data-lang="METAFONT"] { background-color: #8a4a2b; }
 [data-lang="MLIR"] { background-color: #5EC8DB; }
-[data-lang="MQL4"] { background-color: #62A8D6; }
-[data-lang="MQL5"] { background-color: #4A76B8; }
+[data-lang="MQL4"], [data-lang="mq4"] { background-color: #62A8D6; }
+[data-lang="MQL5"], [data-lang="mq5"] { background-color: #4A76B8; }
 [data-lang="MTML"] { background-color: #b7e1f4; }
-[data-lang="Macaulay2"] { background-color: #d8ffff; }
-[data-lang="Makefile"] { background-color: #427819; }
+[data-lang="Macaulay2"], [data-lang="m2"] { background-color: #d8ffff; }
+[data-lang="Makefile"], [data-lang="bsdmake"], [data-lang="mak"], [data-lang="make"], [data-lang="mf"] { background-color: #427819; }
 [data-lang="Mako"] { background-color: #7e858d; }
-[data-lang="Maple"] { background-color: #00476d; }
-[data-lang="Markdown"] { background-color: #083fa1; }
-[data-lang="Marko"] { background-color: #42bff2; }
+[data-lang="Maple"], [data-lang="mpl"] { background-color: #00476d; }
+[data-lang="Markdown"], [data-lang="md"], [data-lang="pandoc"] { background-color: #083fa1; }
+[data-lang="Marko"], [data-lang="markojs"] { background-color: #42bff2; }
 [data-lang="Mask"] { background-color: #f97732; }
 [data-lang="Mathematical Programming System"] { background-color: #0530ad; }
-[data-lang="Max"] { background-color: #c4a79c; }
+[data-lang="Max"], [data-lang="max/msp"], [data-lang="maxmsp"], [data-lang="maxpat"] { background-color: #c4a79c; }
 [data-lang="MeTTa"] { background-color: #6a5acd; }
 [data-lang="Mercury"] { background-color: #ff2b2b; }
-[data-lang="Mermaid"] { background-color: #ff3670; }
+[data-lang="Mermaid"], [data-lang="mermaid example"], [data-lang="mmd"] { background-color: #ff3670; }
 [data-lang="Meson"] { background-color: #007800; }
-[data-lang="MetaPost"] { background-color: #2b6cb0; }
+[data-lang="MetaPost"], [data-lang="mp"] { background-color: #2b6cb0; }
 [data-lang="Metal"] { background-color: #8f14e9; }
 [data-lang="MiniScript"] { background-color: #4B4A56; }
 [data-lang="MiniYAML"] { background-color: #ff1111; }
-[data-lang="MiniZinc"] { background-color: #06a9e6; }
+[data-lang="MiniZinc"], [data-lang="mzn"] { background-color: #06a9e6; }
 [data-lang="Mint"] { background-color: #02b046; }
-[data-lang="Mirah"] { background-color: #c7a938; }
+[data-lang="Mirah"], [data-lang="druby"] { background-color: #c7a938; }
 [data-lang="Modelica"] { background-color: #de1d31; }
 [data-lang="Modula-2"] { background-color: #10253f; }
-[data-lang="Modula-3"] { background-color: #223388; }
+[data-lang="Modula-3"], [data-lang="i3"] { background-color: #223388; }
 [data-lang="Mojo"] { background-color: #ff4c1f; }
-[data-lang="Monkey C"] { background-color: #8D6747; }
-[data-lang="MoonBit"] { background-color: #b92381; }
-[data-lang="MoonScript"] { background-color: #ff4585; }
+[data-lang="Monkey C"], [data-lang="mc"] { background-color: #8D6747; }
+[data-lang="MoonBit"], [data-lang="mbt"] { background-color: #b92381; }
+[data-lang="MoonScript"], [data-lang="moon"] { background-color: #ff4585; }
 [data-lang="Motoko"] { background-color: #fbb03b; }
-[data-lang="Motorola 68K Assembly"] { background-color: #005daa; }
+[data-lang="Motorola 68K Assembly"], [data-lang="m68k"] { background-color: #005daa; }
 [data-lang="Move"] { background-color: #4a137a; }
 [data-lang="Mustache"] { background-color: #724b3b; }
 [data-lang="NCL"] { background-color: #28431f; }
 [data-lang="NMODL"] { background-color: #00356B; }
-[data-lang="NPM Config"] { background-color: #cb3837; }
-[data-lang="NWScript"] { background-color: #111522; }
-[data-lang="Nasal"] { background-color: #1d2c4e; }
-[data-lang="Nearley"] { background-color: #990000; }
-[data-lang="Nemerle"] { background-color: #3d3c6e; }
-[data-lang="NetLinx"] { background-color: #0aa0ff; }
-[data-lang="NetLinx+ERB"] { background-color: #747faa; }
-[data-lang="NetLogo"] { background-color: #ff6375; }
-[data-lang="NewLisp"] { background-color: #87AED7; }
-[data-lang="Nextflow"] { background-color: #0DC09D; }
-[data-lang="Nginx"] { background-color: #009639; }
+[data-lang="NPM Config"], [data-lang="npmrc"] { background-color: #cb3837; }
+[data-lang="NWScript"], [data-lang="nss"] { background-color: #111522; }
+[data-lang="Nasal"], [data-lang="nas"] { background-color: #1d2c4e; }
+[data-lang="Nearley"], [data-lang="ne"] { background-color: #990000; }
+[data-lang="Nemerle"], [data-lang="n"] { background-color: #3d3c6e; }
+[data-lang="NetLinx"], [data-lang="axs"] { background-color: #0aa0ff; }
+[data-lang="NetLinx+ERB"], [data-lang="axs.erb"] { background-color: #747faa; }
+[data-lang="NetLogo"], [data-lang="nlogo"] { background-color: #ff6375; }
+[data-lang="NewLisp"], [data-lang="nl"] { background-color: #87AED7; }
+[data-lang="Nextflow"], [data-lang="nf"] { background-color: #0DC09D; }
+[data-lang="Nginx"], [data-lang="nginx configuration file"] { background-color: #009639; }
 [data-lang="Nickel"] { background-color: #E0C3FC; }
 [data-lang="Nim"] { background-color: #ffc200; }
 [data-lang="Nit"] { background-color: #009917; }
-[data-lang="Nix"] { background-color: #7e7eff; }
-[data-lang="Noir"] { background-color: #2f1f49; }
-[data-lang="Nu"] { background-color: #c9df40; }
+[data-lang="Nix"], [data-lang="nixos"] { background-color: #7e7eff; }
+[data-lang="Noir"], [data-lang="nargo"], [data-lang="nr"] { background-color: #2f1f49; }
+[data-lang="Nu"], [data-lang="nush"] { background-color: #c9df40; }
 [data-lang="NumPy"] { background-color: #9C8AF9; }
-[data-lang="Nunjucks"] { background-color: #3d8137; }
-[data-lang="Nushell"] { background-color: #4E9906; }
+[data-lang="Nunjucks"], [data-lang="njk"] { background-color: #3d8137; }
+[data-lang="Nushell"], [data-lang="nu-script"], [data-lang="nushell-script"] { background-color: #4E9906; }
 [data-lang="OASv2-json"] { background-color: #85ea2d; }
 [data-lang="OASv2-yaml"] { background-color: #85ea2d; }
 [data-lang="OASv3-json"] { background-color: #85ea2d; }
 [data-lang="OASv3-yaml"] { background-color: #85ea2d; }
 [data-lang="OCaml"] { background-color: #ef7a08; }
-[data-lang="OMNeT++ MSG"] { background-color: #a0e0a0; }
-[data-lang="OMNeT++ NED"] { background-color: #08607c; }
+[data-lang="OMNeT++ MSG"], [data-lang="omnetpp-msg"] { background-color: #a0e0a0; }
+[data-lang="OMNeT++ NED"], [data-lang="ned"], [data-lang="omnetpp-ned"] { background-color: #08607c; }
 [data-lang="ObjectScript"] { background-color: #424893; }
-[data-lang="Objective-C"] { background-color: #438eff; }
-[data-lang="Objective-C++"] { background-color: #6866fb; }
-[data-lang="Objective-J"] { background-color: #ff0c5a; }
-[data-lang="Odin"] { background-color: #60AFFE; }
+[data-lang="Objective-C"], [data-lang="obj-c"], [data-lang="objc"], [data-lang="objectivec"] { background-color: #438eff; }
+[data-lang="Objective-C++"], [data-lang="mm"], [data-lang="obj-c++"], [data-lang="objc++"], [data-lang="objectivec++"] { background-color: #6866fb; }
+[data-lang="Objective-J"], [data-lang="obj-j"], [data-lang="objectivej"], [data-lang="objj"] { background-color: #ff0c5a; }
+[data-lang="Odin"], [data-lang="odin-lang"], [data-lang="odinlang"] { background-color: #60AFFE; }
 [data-lang="Omgrofl"] { background-color: #cabbff; }
 [data-lang="Opal"] { background-color: #f7ede0; }
-[data-lang="Open Policy Agent"] { background-color: #7d9199; }
-[data-lang="OpenAPI Specification v2"] { background-color: #85ea2d; }
-[data-lang="OpenAPI Specification v3"] { background-color: #85ea2d; }
-[data-lang="OpenCL"] { background-color: #ed2e2d; }
-[data-lang="OpenEdge ABL"] { background-color: #5ce600; }
-[data-lang="OpenQASM"] { background-color: #AA70FF; }
-[data-lang="OpenSCAD"] { background-color: #e5cd45; }
-[data-lang="Option List"] { background-color: #476732; }
+[data-lang="Open Policy Agent"], [data-lang="rego"] { background-color: #7d9199; }
+[data-lang="OpenAPI Specification v2"], [data-lang="oasv2"] { background-color: #85ea2d; }
+[data-lang="OpenAPI Specification v3"], [data-lang="oasv3"] { background-color: #85ea2d; }
+[data-lang="OpenCL"], [data-lang="cl"] { background-color: #ed2e2d; }
+[data-lang="OpenEdge ABL"], [data-lang="abl"], [data-lang="openedge"], [data-lang="p"], [data-lang="progress"] { background-color: #5ce600; }
+[data-lang="OpenQASM"], [data-lang="qasm"] { background-color: #AA70FF; }
+[data-lang="OpenSCAD"], [data-lang="scad"] { background-color: #e5cd45; }
+[data-lang="Option List"], [data-lang="ackrc"], [data-lang="opts"] { background-color: #476732; }
 [data-lang="Org"] { background-color: #77aa99; }
-[data-lang="OverPy"] { background-color: #78b355; }
+[data-lang="OverPy"], [data-lang="opy"] { background-color: #78b355; }
 [data-lang="OverpassQL"] { background-color: #cce2aa; }
 [data-lang="Oxygene"] { background-color: #cdd0e3; }
 [data-lang="Oz"] { background-color: #fab738; }
 [data-lang="P4"] { background-color: #7055b5; }
 [data-lang="PDDL"] { background-color: #0d00ff; }
-[data-lang="PEG.js"] { background-color: #234d6b; }
-[data-lang="PHP"] { background-color: #4F5D95; }
-[data-lang="PL/I"] { background-color: #0f62fe; }
-[data-lang="PLSQL"] { background-color: #dad8d8; }
-[data-lang="PLpgSQL"] { background-color: #336790; }
-[data-lang="POV-Ray SDL"] { background-color: #6bac65; }
+[data-lang="PEG.js"], [data-lang="pegjs"] { background-color: #234d6b; }
+[data-lang="PHP"], [data-lang="inc"] { background-color: #4F5D95; }
+[data-lang="PL/I"], [data-lang="pl1"], [data-lang="pli"] { background-color: #0f62fe; }
+[data-lang="PLSQL"], [data-lang="pls"] { background-color: #dad8d8; }
+[data-lang="PLpgSQL"], [data-lang="pgsql"] { background-color: #336790; }
+[data-lang="POV-Ray SDL"], [data-lang="pov"], [data-lang="pov-ray"], [data-lang="povray"] { background-color: #6bac65; }
 [data-lang="Pact"] { background-color: #F7A8B8; }
 [data-lang="Pan"] { background-color: #cc0000; }
-[data-lang="Papyrus"] { background-color: #6600cc; }
+[data-lang="Papyrus"], [data-lang="psc"] { background-color: #6600cc; }
 [data-lang="Parrot"] { background-color: #f3ca0a; }
-[data-lang="Pascal"] { background-color: #E3F171; }
-[data-lang="Pawn"] { background-color: #dbb284; }
-[data-lang="Pep8"] { background-color: #C76F5B; }
-[data-lang="Perl"] { background-color: #0298c3; }
+[data-lang="Pascal"], [data-lang="delphi"], [data-lang="objectpascal"], [data-lang="pas"] { background-color: #E3F171; }
+[data-lang="Pawn"], [data-lang="pwn"] { background-color: #dbb284; }
+[data-lang="Pep8"], [data-lang="pep"] { background-color: #C76F5B; }
+[data-lang="Perl"], [data-lang="cperl"] { background-color: #0298c3; }
 [data-lang="PicoLisp"] { background-color: #6067af; }
-[data-lang="PigLatin"] { background-color: #fcd7de; }
+[data-lang="PigLatin"], [data-lang="pig"] { background-color: #fcd7de; }
 [data-lang="Pike"] { background-color: #005390; }
 [data-lang="Pip Requirements"] { background-color: #FFD343; }
 [data-lang="Pkl"] { background-color: #6b9543; }
-[data-lang="PlantUML"] { background-color: #fbbd16; }
-[data-lang="PogoScript"] { background-color: #d80074; }
+[data-lang="PlantUML"], [data-lang="puml"] { background-color: #fbbd16; }
+[data-lang="PogoScript"], [data-lang="pogo"] { background-color: #d80074; }
 [data-lang="Polar"] { background-color: #ae81ff; }
-[data-lang="Portugol"] { background-color: #f8bd00; }
-[data-lang="PostCSS"] { background-color: #dc3a0c; }
-[data-lang="PostScript"] { background-color: #da291c; }
-[data-lang="Power Query"] { background-color: #d38e0d; }
-[data-lang="PowerBuilder"] { background-color: #8f0f8d; }
-[data-lang="PowerShell"] { background-color: #012456; }
+[data-lang="Portugol"], [data-lang="por"] { background-color: #f8bd00; }
+[data-lang="PostCSS"], [data-lang="pcss"] { background-color: #dc3a0c; }
+[data-lang="PostScript"], [data-lang="postscr"], [data-lang="ps"] { background-color: #da291c; }
+[data-lang="Power Query"], [data-lang="m formula language"], [data-lang="m language"], [data-lang="powerquery"], [data-lang="pq"] { background-color: #d38e0d; }
+[data-lang="PowerBuilder"], [data-lang="pbt"] { background-color: #8f0f8d; }
+[data-lang="PowerShell"], [data-lang="posh"], [data-lang="ps1"], [data-lang="pwsh"] { background-color: #012456; }
 [data-lang="Praat"] { background-color: #c8506d; }
 [data-lang="Prisma"] { background-color: #0c344b; }
 [data-lang="Pro*C"] { background-color: #bb8368; }
-[data-lang="Processing"] { background-color: #0096D8; }
+[data-lang="Processing"], [data-lang="pde"] { background-color: #0096D8; }
 [data-lang="Procfile"] { background-color: #3B2F63; }
 [data-lang="Prolog"] { background-color: #74283c; }
-[data-lang="Promela"] { background-color: #de0000; }
-[data-lang="Propeller Spin"] { background-color: #7fa2a7; }
-[data-lang="Pug"] { background-color: #a86454; }
-[data-lang="Puppet"] { background-color: #302B6D; }
-[data-lang="PureBasic"] { background-color: #5a6986; }
-[data-lang="PureScript"] { background-color: #1D222D; }
-[data-lang="Pyret"] { background-color: #ee1e10; }
-[data-lang="Python"] { background-color: #3572A5; }
-[data-lang="Python console"] { background-color: #3572A5; }
-[data-lang="Python traceback"] { background-color: #3572A5; }
-[data-lang="Q#"] { background-color: #fed659; }
+[data-lang="Promela"], [data-lang="pml"] { background-color: #de0000; }
+[data-lang="Propeller Spin"], [data-lang="spin"] { background-color: #7fa2a7; }
+[data-lang="Pug"], [data-lang="jade"] { background-color: #a86454; }
+[data-lang="Puppet"], [data-lang="pp"] { background-color: #302B6D; }
+[data-lang="PureBasic"], [data-lang="pb"] { background-color: #5a6986; }
+[data-lang="PureScript"], [data-lang="purs"] { background-color: #1D222D; }
+[data-lang="Pyret"], [data-lang="arr"] { background-color: #ee1e10; }
+[data-lang="Python"], [data-lang="py"], [data-lang="py3"], [data-lang="python3"], [data-lang="rusthon"] { background-color: #3572A5; }
+[data-lang="Python console"], [data-lang="pycon"] { background-color: #3572A5; }
+[data-lang="Python traceback"], [data-lang="pytb"] { background-color: #3572A5; }
+[data-lang="Q#"], [data-lang="qsharp"] { background-color: #fed659; }
 [data-lang="QML"] { background-color: #44a51c; }
 [data-lang="Qt Script"] { background-color: #00b841; }
 [data-lang="Quake"] { background-color: #882233; }
-[data-lang="QuakeC"] { background-color: #975777; }
+[data-lang="QuakeC"], [data-lang="qc"] { background-color: #975777; }
 [data-lang="Quartus Simulation IP"] { background-color: #58C42E; }
-[data-lang="QuickBASIC"] { background-color: #008080; }
-[data-lang="Quint"] { background-color: #9d6ce5; }
-[data-lang="R"] { background-color: #198CE7; }
+[data-lang="QuickBASIC"], [data-lang="classic qbasic"], [data-lang="classic quickbasic"], [data-lang="qb"], [data-lang="qb64"], [data-lang="qbasic"] { background-color: #008080; }
+[data-lang="Quint"], [data-lang="qnt"] { background-color: #9d6ce5; }
+[data-lang="R"], [data-lang="rscript"], [data-lang="splus"] { background-color: #198CE7; }
 [data-lang="RAML"] { background-color: #77d9fb; }
 [data-lang="RAScript"] { background-color: #2C97FA; }
 [data-lang="RBS"] { background-color: #701516; }
 [data-lang="RDoc"] { background-color: #701516; }
-[data-lang="REXX"] { background-color: #d90e09; }
-[data-lang="RMarkdown"] { background-color: #198ce7; }
+[data-lang="REXX"], [data-lang="arexx"] { background-color: #d90e09; }
+[data-lang="RMarkdown"], [data-lang="qmd"] { background-color: #198ce7; }
 [data-lang="RON"] { background-color: #a62c00; }
-[data-lang="ROS Interface"] { background-color: #22314e; }
-[data-lang="RPGLE"] { background-color: #2BDE21; }
-[data-lang="RUNOFF"] { background-color: #665a4e; }
-[data-lang="Racket"] { background-color: #3c5caa; }
-[data-lang="Ragel"] { background-color: #9d5200; }
-[data-lang="Raku"] { background-color: #0000fb; }
+[data-lang="ROS Interface"], [data-lang="rosmsg"] { background-color: #22314e; }
+[data-lang="RPGLE"], [data-lang="ile rpg"], [data-lang="sqlrpgle"] { background-color: #2BDE21; }
+[data-lang="RUNOFF"], [data-lang="rnh"] { background-color: #665a4e; }
+[data-lang="Racket"], [data-lang="rkt"] { background-color: #3c5caa; }
+[data-lang="Ragel"], [data-lang="ragel-rb"], [data-lang="ragel-ruby"], [data-lang="rl"] { background-color: #9d5200; }
+[data-lang="Raku"], [data-lang="6pl"], [data-lang="perl-6"], [data-lang="perl6"] { background-color: #0000fb; }
 [data-lang="Rascal"] { background-color: #fffaa0; }
-[data-lang="ReScript"] { background-color: #ed5051; }
-[data-lang="Reason"] { background-color: #ff5847; }
-[data-lang="ReasonLIGO"] { background-color: #ff5847; }
-[data-lang="Rebol"] { background-color: #358a5b; }
+[data-lang="ReScript"], [data-lang="res"] { background-color: #ed5051; }
+[data-lang="Reason"], [data-lang="re"] { background-color: #ff5847; }
+[data-lang="ReasonLIGO"], [data-lang="religo"] { background-color: #ff5847; }
+[data-lang="Rebol"], [data-lang="reb"] { background-color: #358a5b; }
 [data-lang="Record Jar"] { background-color: #0673ba; }
-[data-lang="Red"] { background-color: #f50000; }
-[data-lang="Redscript"] { background-color: #f44336; }
-[data-lang="Regular Expression"] { background-color: #009a00; }
-[data-lang="Ren'Py"] { background-color: #ff7f7f; }
+[data-lang="Red"], [data-lang="red/system"] { background-color: #f50000; }
+[data-lang="Redscript"], [data-lang="reds"] { background-color: #f44336; }
+[data-lang="Regular Expression"], [data-lang="regex"], [data-lang="regexp"] { background-color: #009a00; }
+[data-lang="Ren'Py"], [data-lang="renpy"], [data-lang="rpy"] { background-color: #ff7f7f; }
 [data-lang="Rez"] { background-color: #FFDAB3; }
 [data-lang="Rhai"] { background-color: #FBA63B; }
 [data-lang="Ring"] { background-color: #2D54CB; }
 [data-lang="Riot"] { background-color: #A71E49; }
-[data-lang="RobotFramework"] { background-color: #00c0b5; }
+[data-lang="RobotFramework"], [data-lang="robot"] { background-color: #00c0b5; }
 [data-lang="Roc"] { background-color: #7c38f5; }
-[data-lang="Rocq Prover"] { background-color: #d0b68c; }
-[data-lang="Roff"] { background-color: #ecdebe; }
-[data-lang="Roff Manpage"] { background-color: #ecdebe; }
-[data-lang="Rouge"] { background-color: #cc0088; }
+[data-lang="Rocq Prover"], [data-lang="coq"], [data-lang="rocq"] { background-color: #d0b68c; }
+[data-lang="Roff"], [data-lang="groff"], [data-lang="man"], [data-lang="man page"], [data-lang="man-page"], [data-lang="manpage"], [data-lang="mdoc"], [data-lang="nroff"], [data-lang="troff"] { background-color: #ecdebe; }
+[data-lang="Roff Manpage"], [data-lang="1"] { background-color: #ecdebe; }
+[data-lang="Rouge"], [data-lang="rg"] { background-color: #cc0088; }
 [data-lang="RouterOS Script"] { background-color: #DE3941; }
-[data-lang="Ruby"] { background-color: #701516; }
-[data-lang="Rust"] { background-color: #dea584; }
+[data-lang="Ruby"], [data-lang="jruby"], [data-lang="macruby"], [data-lang="rake"], [data-lang="rb"], [data-lang="rbx"] { background-color: #701516; }
+[data-lang="Rust"], [data-lang="rs"] { background-color: #dea584; }
 [data-lang="SAS"] { background-color: #B34936; }
 [data-lang="SCSS"] { background-color: #c6538c; }
 [data-lang="SIP"] { background-color: #4E8D83; }
@@ -557,174 +560,174 @@
 [data-lang="SQL"] { background-color: #e38c00; }
 [data-lang="SQLPL"] { background-color: #e38c00; }
 [data-lang="SRecode Template"] { background-color: #348a34; }
-[data-lang="STL"] { background-color: #373b5e; }
+[data-lang="STL"], [data-lang="ascii stl"], [data-lang="stla"] { background-color: #373b5e; }
 [data-lang="SVG"] { background-color: #ff9900; }
 [data-lang="Sail"] { background-color: #259dd5; }
-[data-lang="Salt"] { background-color: #57bcad; }
+[data-lang="Salt"], [data-lang="saltstack"], [data-lang="saltstate"], [data-lang="sls"] { background-color: #57bcad; }
 [data-lang="Sass"] { background-color: #a53b70; }
 [data-lang="Scala"] { background-color: #c22d40; }
 [data-lang="Scaml"] { background-color: #bd181a; }
 [data-lang="Scenic"] { background-color: #fdc700; }
 [data-lang="Scheme"] { background-color: #1e4aec; }
-[data-lang="Scilab"] { background-color: #ca0f21; }
+[data-lang="Scilab"], [data-lang="sci"] { background-color: #ca0f21; }
 [data-lang="Self"] { background-color: #0579aa; }
-[data-lang="ShaderLab"] { background-color: #222c37; }
-[data-lang="Shell"] { background-color: #89e051; }
-[data-lang="ShellCheck Config"] { background-color: #cecfcb; }
+[data-lang="ShaderLab"], [data-lang="shader"] { background-color: #222c37; }
+[data-lang="Shell"], [data-lang="bash"], [data-lang="envrc"], [data-lang="sh"], [data-lang="shell-script"], [data-lang="zsh"] { background-color: #89e051; }
+[data-lang="ShellCheck Config"], [data-lang="shellcheckrc"] { background-color: #cecfcb; }
 [data-lang="Shen"] { background-color: #120F14; }
-[data-lang="Silverstripe Templates"] { background-color: #005AE1; }
-[data-lang="Simple File Verification"] { background-color: #C9BFED; }
+[data-lang="Silverstripe Templates"], [data-lang="ss"] { background-color: #005AE1; }
+[data-lang="Simple File Verification"], [data-lang="sfv"] { background-color: #C9BFED; }
 [data-lang="Singularity"] { background-color: #64E6AD; }
 [data-lang="Skip"] { background-color: #dea584; }
 [data-lang="Skript"] { background-color: #FF9800; }
 [data-lang="Slang"] { background-color: #1fbec9; }
-[data-lang="Slash"] { background-color: #007eff; }
-[data-lang="Slice"] { background-color: #003fa2; }
+[data-lang="Slash"], [data-lang="sl"] { background-color: #007eff; }
+[data-lang="Slice"], [data-lang="ice"] { background-color: #003fa2; }
 [data-lang="Slim"] { background-color: #2b2b2b; }
 [data-lang="Slint"] { background-color: #2379F4; }
-[data-lang="SmPL"] { background-color: #c94949; }
-[data-lang="Smalltalk"] { background-color: #596706; }
-[data-lang="Smarty"] { background-color: #f0c040; }
+[data-lang="SmPL"], [data-lang="cocci"], [data-lang="coccinelle"] { background-color: #c94949; }
+[data-lang="Smalltalk"], [data-lang="squeak"] { background-color: #596706; }
+[data-lang="Smarty"], [data-lang="tpl"] { background-color: #f0c040; }
 [data-lang="Smithy"] { background-color: #c44536; }
-[data-lang="Snakemake"] { background-color: #419179; }
-[data-lang="Solidity"] { background-color: #AA6746; }
-[data-lang="SourcePawn"] { background-color: #f69e1d; }
-[data-lang="SpiceDB Schema"] { background-color: #a5318a; }
-[data-lang="Squirrel"] { background-color: #800000; }
+[data-lang="Snakemake"], [data-lang="smk"], [data-lang="snakefile"] { background-color: #419179; }
+[data-lang="Solidity"], [data-lang="sol"] { background-color: #AA6746; }
+[data-lang="SourcePawn"], [data-lang="sourcemod"], [data-lang="sp"] { background-color: #f69e1d; }
+[data-lang="SpiceDB Schema"], [data-lang="zed"] { background-color: #a5318a; }
+[data-lang="Squirrel"], [data-lang="nut"] { background-color: #800000; }
 [data-lang="Stan"] { background-color: #b2011d; }
-[data-lang="Standard ML"] { background-color: #dc566d; }
-[data-lang="Starlark"] { background-color: #76d275; }
-[data-lang="Stata"] { background-color: #1a5f91; }
+[data-lang="Standard ML"], [data-lang="sml"] { background-color: #dc566d; }
+[data-lang="Starlark"], [data-lang="bazel"], [data-lang="bzl"] { background-color: #76d275; }
+[data-lang="Stata"], [data-lang="do"] { background-color: #1a5f91; }
 [data-lang="StringTemplate"] { background-color: #3fb34f; }
-[data-lang="Stylus"] { background-color: #ff6347; }
+[data-lang="Stylus"], [data-lang="styl"] { background-color: #ff6347; }
 [data-lang="SubRip Text"] { background-color: #9e0101; }
-[data-lang="SugarSS"] { background-color: #2fcc9f; }
-[data-lang="SuperCollider"] { background-color: #46390b; }
-[data-lang="SurrealQL"] { background-color: #ff00a0; }
+[data-lang="SugarSS"], [data-lang="sss"] { background-color: #2fcc9f; }
+[data-lang="SuperCollider"], [data-lang="sc"] { background-color: #46390b; }
+[data-lang="SurrealQL"], [data-lang="surql"] { background-color: #ff00a0; }
 [data-lang="Survex data"] { background-color: #ffcc99; }
 [data-lang="Svelte"] { background-color: #ff3e00; }
-[data-lang="Sway"] { background-color: #00F58C; }
-[data-lang="Sweave"] { background-color: #198ce7; }
+[data-lang="Sway"], [data-lang="sw"] { background-color: #00F58C; }
+[data-lang="Sweave"], [data-lang="rnw"] { background-color: #198ce7; }
 [data-lang="Swift"] { background-color: #F05138; }
-[data-lang="SysML"] { background-color: #3F51B5; }
-[data-lang="SystemVerilog"] { background-color: #DAE1C2; }
-[data-lang="TI Program"] { background-color: #A0AA87; }
-[data-lang="TL-Verilog"] { background-color: #C40023; }
+[data-lang="SysML"], [data-lang="sysml2"], [data-lang="sysmlv2"] { background-color: #3F51B5; }
+[data-lang="SystemVerilog"], [data-lang="sv"] { background-color: #DAE1C2; }
+[data-lang="TI Program"], [data-lang="8xp"] { background-color: #A0AA87; }
+[data-lang="TL-Verilog"], [data-lang="tlv"] { background-color: #C40023; }
 [data-lang="TLA"] { background-color: #4b0079; }
-[data-lang="TMDL"] { background-color: #f0c913; }
+[data-lang="TMDL"], [data-lang="tabular model definition language"] { background-color: #f0c913; }
 [data-lang="TOML"] { background-color: #9c4221; }
 [data-lang="TSQL"] { background-color: #e38c00; }
 [data-lang="TSRX"] { background-color: #6f00ff; }
-[data-lang="TSV"] { background-color: #237346; }
-[data-lang="TSX"] { background-color: #3178c6; }
+[data-lang="TSV"], [data-lang="tab-seperated values"] { background-color: #237346; }
+[data-lang="TSX"], [data-lang="typescriptreact"] { background-color: #3178c6; }
 [data-lang="TXL"] { background-color: #0178b8; }
 [data-lang="Tact"] { background-color: #48b5ff; }
 [data-lang="Talon"] { background-color: #333333; }
-[data-lang="Tcl"] { background-color: #e4cc98; }
-[data-lang="TeX"] { background-color: #3D6117; }
-[data-lang="Teal"] { background-color: #00B1BC; }
+[data-lang="Tcl"], [data-lang="sdc"], [data-lang="xdc"] { background-color: #e4cc98; }
+[data-lang="TeX"], [data-lang="latex"] { background-color: #3D6117; }
+[data-lang="Teal"], [data-lang="tl"] { background-color: #00B1BC; }
 [data-lang="Terra"] { background-color: #00004c; }
-[data-lang="Terraform Template"] { background-color: #7b42bb; }
+[data-lang="Terraform Template"], [data-lang="tftpl"] { background-color: #7b42bb; }
 [data-lang="TextGrid"] { background-color: #c8506d; }
-[data-lang="TextMate Properties"] { background-color: #df66e4; }
+[data-lang="TextMate Properties"], [data-lang="tm-properties"] { background-color: #df66e4; }
 [data-lang="Textile"] { background-color: #ffe7ac; }
 [data-lang="Thrift"] { background-color: #D12127; }
 [data-lang="Toit"] { background-color: #c2c9fb; }
 [data-lang="Tolk"] { background-color: #30A1F5; }
-[data-lang="Tor Config"] { background-color: #59316b; }
-[data-lang="Tree-sitter Query"] { background-color: #8ea64c; }
+[data-lang="Tor Config"], [data-lang="torrc"] { background-color: #59316b; }
+[data-lang="Tree-sitter Query"], [data-lang="tsq"] { background-color: #8ea64c; }
 [data-lang="Turing"] { background-color: #cf142b; }
 [data-lang="Twig"] { background-color: #c1d026; }
-[data-lang="TypeScript"] { background-color: #3178c6; }
-[data-lang="TypeSpec"] { background-color: #4A3665; }
-[data-lang="Typst"] { background-color: #239dad; }
-[data-lang="Uiua"] { background-color: #c87dff; }
-[data-lang="Unified Parallel C"] { background-color: #4e3617; }
-[data-lang="Unity3D Asset"] { background-color: #222c37; }
+[data-lang="TypeScript"], [data-lang="ts"] { background-color: #3178c6; }
+[data-lang="TypeSpec"], [data-lang="tsp"] { background-color: #4A3665; }
+[data-lang="Typst"], [data-lang="typ"] { background-color: #239dad; }
+[data-lang="Uiua"], [data-lang="ua"] { background-color: #c87dff; }
+[data-lang="Unified Parallel C"], [data-lang="upc"] { background-color: #4e3617; }
+[data-lang="Unity3D Asset"], [data-lang="anim"] { background-color: #222c37; }
 [data-lang="Uno"] { background-color: #9933cc; }
 [data-lang="UnrealScript"] { background-color: #a54c4d; }
-[data-lang="Untyped Plutus Core"] { background-color: #36adbd; }
-[data-lang="UrWeb"] { background-color: #ccccee; }
-[data-lang="V"] { background-color: #4f87c4; }
-[data-lang="VBA"] { background-color: #867db1; }
-[data-lang="VBScript"] { background-color: #15dcdc; }
+[data-lang="Untyped Plutus Core"], [data-lang="uplc"] { background-color: #36adbd; }
+[data-lang="UrWeb"], [data-lang="ur"], [data-lang="ur/web"] { background-color: #ccccee; }
+[data-lang="V"], [data-lang="vlang"] { background-color: #4f87c4; }
+[data-lang="VBA"], [data-lang="visual basic for applications"] { background-color: #867db1; }
+[data-lang="VBScript"], [data-lang="vbs"] { background-color: #15dcdc; }
 [data-lang="VCL"] { background-color: #148AA8; }
 [data-lang="VHDL"] { background-color: #adb2cb; }
 [data-lang="Vala"] { background-color: #a56de2; }
-[data-lang="Valve Data Format"] { background-color: #f26025; }
-[data-lang="Velocity Template Language"] { background-color: #507cff; }
-[data-lang="Vento"] { background-color: #ff0080; }
+[data-lang="Valve Data Format"], [data-lang="keyvalues"], [data-lang="vdf"] { background-color: #f26025; }
+[data-lang="Velocity Template Language"], [data-lang="velocity"], [data-lang="vtl"] { background-color: #507cff; }
+[data-lang="Vento"], [data-lang="vto"] { background-color: #ff0080; }
 [data-lang="Verilog"] { background-color: #b2b7f8; }
 [data-lang="Verse"] { background-color: #518ef8; }
 [data-lang="Veryl"] { background-color: #27a357; }
-[data-lang="Vespa Schema Definition"] { background-color: #61D790; }
-[data-lang="Vim Help File"] { background-color: #199f4b; }
-[data-lang="Vim Snippet"] { background-color: #199f4b; }
-[data-lang="Vim script"] { background-color: #199f4b; }
-[data-lang="Vim9 Script"] { background-color: #007030; }
-[data-lang="Visual Basic .NET"] { background-color: #945db7; }
-[data-lang="Visual Basic 6.0"] { background-color: #2c6353; }
+[data-lang="Vespa Schema Definition"], [data-lang="sd"], [data-lang="vespa"] { background-color: #61D790; }
+[data-lang="Vim Help File"], [data-lang="help"], [data-lang="vimhelp"] { background-color: #199f4b; }
+[data-lang="Vim Snippet"], [data-lang="neosnippet"], [data-lang="snip"], [data-lang="snipmate"], [data-lang="ultisnip"], [data-lang="ultisnips"] { background-color: #199f4b; }
+[data-lang="Vim script"], [data-lang="nvim"], [data-lang="vim"], [data-lang="viml"], [data-lang="vimscript"] { background-color: #199f4b; }
+[data-lang="Vim9 Script"], [data-lang="vim9"], [data-lang="vim9script"] { background-color: #007030; }
+[data-lang="Visual Basic .NET"], [data-lang="vb"], [data-lang="vb .net"], [data-lang="vb.net"], [data-lang="vbnet"], [data-lang="visual basic"] { background-color: #945db7; }
+[data-lang="Visual Basic 6.0"], [data-lang="classic visual basic"], [data-lang="vb 6"], [data-lang="vb6"], [data-lang="visual basic 6"], [data-lang="visual basic classic"] { background-color: #2c6353; }
 [data-lang="Volt"] { background-color: #1F1F1F; }
 [data-lang="Vue"] { background-color: #41b883; }
-[data-lang="Vyper"] { background-color: #9F4CF2; }
-[data-lang="WDL"] { background-color: #42f1f4; }
+[data-lang="Vyper"], [data-lang="vy"] { background-color: #9F4CF2; }
+[data-lang="WDL"], [data-lang="workflow description language"] { background-color: #42f1f4; }
 [data-lang="WESL"] { background-color: #0391e3; }
 [data-lang="WGSL"] { background-color: #1a5e9a; }
-[data-lang="Web Ontology Language"] { background-color: #5b70bd; }
-[data-lang="WebAssembly"] { background-color: #04133b; }
-[data-lang="WebAssembly Interface Type"] { background-color: #6250e7; }
+[data-lang="Web Ontology Language"], [data-lang="owl"] { background-color: #5b70bd; }
+[data-lang="WebAssembly"], [data-lang="wasm"], [data-lang="wast"] { background-color: #04133b; }
+[data-lang="WebAssembly Interface Type"], [data-lang="wit"] { background-color: #6250e7; }
 [data-lang="Whiley"] { background-color: #d5c397; }
-[data-lang="Wikitext"] { background-color: #fc5757; }
-[data-lang="Windows Registry Entries"] { background-color: #52d5ff; }
-[data-lang="Witcher Script"] { background-color: #ff0000; }
-[data-lang="Wolfram Language"] { background-color: #dd1100; }
-[data-lang="Wollok"] { background-color: #a23738; }
-[data-lang="World of Warcraft Addon Data"] { background-color: #f7e43f; }
-[data-lang="Wren"] { background-color: #383838; }
-[data-lang="X10"] { background-color: #4B6BEF; }
+[data-lang="Wikitext"], [data-lang="mediawiki"], [data-lang="wiki"] { background-color: #fc5757; }
+[data-lang="Windows Registry Entries"], [data-lang="reg"] { background-color: #52d5ff; }
+[data-lang="Witcher Script"], [data-lang="ws"] { background-color: #ff0000; }
+[data-lang="Wolfram Language"], [data-lang="mathematica"], [data-lang="mma"], [data-lang="wl"], [data-lang="wolfram"], [data-lang="wolfram lang"] { background-color: #dd1100; }
+[data-lang="Wollok"], [data-lang="wlk"] { background-color: #a23738; }
+[data-lang="World of Warcraft Addon Data"], [data-lang="toc"] { background-color: #f7e43f; }
+[data-lang="Wren"], [data-lang="wrenlang"] { background-color: #383838; }
+[data-lang="X10"], [data-lang="xten"] { background-color: #4B6BEF; }
 [data-lang="XC"] { background-color: #99DA07; }
-[data-lang="XML"] { background-color: #0060ac; }
-[data-lang="XML Property List"] { background-color: #0060ac; }
+[data-lang="XML"], [data-lang="rss"], [data-lang="wsdl"], [data-lang="xsd"] { background-color: #0060ac; }
+[data-lang="XML Property List"], [data-lang="plist"] { background-color: #0060ac; }
 [data-lang="XQuery"] { background-color: #5232e7; }
-[data-lang="XSLT"] { background-color: #EB8CEB; }
+[data-lang="XSLT"], [data-lang="xsl"] { background-color: #EB8CEB; }
 [data-lang="Xmake"] { background-color: #22a079; }
-[data-lang="Xojo"] { background-color: #81bd41; }
-[data-lang="Xonsh"] { background-color: #285EEF; }
+[data-lang="Xojo"], [data-lang="xojo_code"] { background-color: #81bd41; }
+[data-lang="Xonsh"], [data-lang="xsh"] { background-color: #285EEF; }
 [data-lang="Xtend"] { background-color: #24255d; }
-[data-lang="YAML"] { background-color: #cb171e; }
-[data-lang="YARA"] { background-color: #220000; }
-[data-lang="YASnippet"] { background-color: #32AB90; }
-[data-lang="Yacc"] { background-color: #4B6C4B; }
+[data-lang="YAML"], [data-lang="yml"] { background-color: #cb171e; }
+[data-lang="YARA"], [data-lang="yar"] { background-color: #220000; }
+[data-lang="YASnippet"], [data-lang="snippet"], [data-lang="yas"] { background-color: #32AB90; }
+[data-lang="Yacc"], [data-lang="y"] { background-color: #4B6C4B; }
 [data-lang="Yul"] { background-color: #794932; }
 [data-lang="ZAP"] { background-color: #0d665e; }
 [data-lang="ZIL"] { background-color: #dc75e5; }
-[data-lang="ZenScript"] { background-color: #00BCD1; }
-[data-lang="Zephir"] { background-color: #118f9e; }
+[data-lang="ZenScript"], [data-lang="zs"] { background-color: #00BCD1; }
+[data-lang="Zephir"], [data-lang="zep"] { background-color: #118f9e; }
 [data-lang="Zig"] { background-color: #ec915c; }
 [data-lang="Zimpl"] { background-color: #d67711; }
 [data-lang="Zmodel"] { background-color: #ff7100; }
-[data-lang="crontab"] { background-color: #ead7ac; }
+[data-lang="crontab"], [data-lang="cron"], [data-lang="cron table"] { background-color: #ead7ac; }
 [data-lang="eC"] { background-color: #913960; }
 [data-lang="env-spec"] { background-color: #f59956; }
 [data-lang="fish"] { background-color: #4aae47; }
 [data-lang="hoon"] { background-color: #00b171; }
-[data-lang="iCalendar"] { background-color: #ec564c; }
+[data-lang="iCalendar"], [data-lang="ical"], [data-lang="ics"] { background-color: #ec564c; }
 [data-lang="jq"] { background-color: #c7254e; }
-[data-lang="kvlang"] { background-color: #1da6e0; }
-[data-lang="lsFusion"] { background-color: #2DC1F7; }
-[data-lang="mIRC Script"] { background-color: #3d57c3; }
+[data-lang="kvlang"], [data-lang="kv"] { background-color: #1da6e0; }
+[data-lang="lsFusion"], [data-lang="lsf"] { background-color: #2DC1F7; }
+[data-lang="mIRC Script"], [data-lang="mrc"] { background-color: #3d57c3; }
 [data-lang="mcfunction"] { background-color: #E22837; }
 [data-lang="mdsvex"] { background-color: #5f9ea0; }
-[data-lang="mupad"] { background-color: #244963; }
+[data-lang="mupad"], [data-lang="mu"] { background-color: #244963; }
 [data-lang="nanorc"] { background-color: #2d004d; }
-[data-lang="nesC"] { background-color: #94B0C7; }
+[data-lang="nesC"], [data-lang="nc"] { background-color: #94B0C7; }
 [data-lang="ooc"] { background-color: #b0b77e; }
-[data-lang="pkg-config"] { background-color: #2b5e82; }
+[data-lang="pkg-config"], [data-lang="pkgconf"] { background-color: #2b5e82; }
 [data-lang="q"] { background-color: #0040cd; }
-[data-lang="reStructuredText"] { background-color: #141414; }
+[data-lang="reStructuredText"], [data-lang="rst"] { background-color: #141414; }
 [data-lang="sed"] { background-color: #64b970; }
 [data-lang="templ"] { background-color: #66D0DD; }
 [data-lang="ucode"] { background-color: #00b8d4; }
-[data-lang="vCard"] { background-color: #ee2647; }
+[data-lang="vCard"], [data-lang="electronic business card"], [data-lang="vcf"], [data-lang="virtual contact file"] { background-color: #ee2647; }
 [data-lang="wisp"] { background-color: #7582D1; }
-[data-lang="xBase"] { background-color: #403a40; }
+[data-lang="xBase"], [data-lang="advpl"], [data-lang="clipper"], [data-lang="foxpro"], [data-lang="prg"] { background-color: #403a40; }

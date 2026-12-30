@@ -22,11 +22,12 @@ type Share struct {
 	Percent int
 }
 
-// Palette maps a lower-case technology name to its Tech.
+// Palette maps a lower-case technology name, or a synonym, to its Tech.
 type Palette map[string]Tech
 
 var (
-	ruleRE  = regexp.MustCompile(`\[data-lang="([^"]+)"\]\s*\{\s*background-color:\s*(#[0-9A-Fa-f]{6});?\s*\}`)
+	ruleRE  = regexp.MustCompile(`(\[data-lang="[^"]+"\](?:\s*,\s*\[data-lang="[^"]+"\])*)\s*\{\s*background-color:\s*(#[0-9A-Fa-f]{6});?\s*\}`)
+	nameRE  = regexp.MustCompile(`"([^"]+)"`)
 	shareRE = regexp.MustCompile(`^(.+?)\s+(\d{1,3})\s*%?$`)
 )
 
@@ -36,15 +37,28 @@ func DefaultPalette() (Palette, error) {
 	return p, p.Add(defaultCSS)
 }
 
-// Add reads colour rules from a stylesheet. Later rules win. A rule in any
-// other form is an error, so that a typo cannot be silently skipped.
+// Add reads colour rules from a stylesheet. The first name of a rule is the one
+// displayed, the others are synonyms. Later rules win. A rule in any other form
+// is an error, so that a typo cannot be silently skipped.
 func (p Palette) Add(css string) error {
 	rules := ruleRE.FindAllStringSubmatch(css, -1)
 	if len(rules) != strings.Count(css, "{") {
 		return errors.New(`every rule must read [data-lang="Name"] { background-color: #rrggbb; }`)
 	}
 	for _, r := range rules {
-		p[strings.ToLower(r[1])] = Tech{Name: r[1], Color: r[2]}
+		names := nameRE.FindAllStringSubmatch(r[1], -1)
+		tech := Tech{Name: names[0][1], Color: r[2]}
+		// A new colour for a known technology also applies to its synonyms.
+		if old, ok := p[strings.ToLower(tech.Name)]; ok && strings.EqualFold(old.Name, tech.Name) {
+			for key, t := range p {
+				if t == old {
+					p[key] = tech
+				}
+			}
+		}
+		for _, n := range names {
+			p[strings.ToLower(n[1])] = tech
+		}
 	}
 	return nil
 }
