@@ -136,7 +136,7 @@ func TestPreviewIsAligned(t *testing.T) {
 	out := wizardRun(t, setup(t), "Développeuse\n"+strings.Repeat("intégration, ", 20)+"\nGo 33, C 33, Rust 33, Shell 1\ny\n")
 	widths := map[int]int{}
 	for line := range strings.Lines(out) {
-		if strings.ContainsAny(line, "╭│╰") {
+		if strings.ContainsAny(line, "╭│╰") || strings.HasPrefix(line, "██") {
 			widths[utf8.RuneCountInString(line)]++
 		}
 	}

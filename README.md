@@ -85,10 +85,9 @@ Stack in percent, such as Go 45, Python 30, Shell 25
 │ London, UK                                               │
 │ SIRET 123 456 782 00010                                  │
 │ PGP 0123456789ABCDEF0123456789ABCDEF01234567             │
-│                                                          │
-│ █████████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │
-│ █ Go 45% ▓ Python 30% ▒ Shell 25%                        │
 ╰──────────────────────────────────────────────────────────╯
+███████████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+█ Go 45% ▓ Python 30% ▒ Shell 25%
 Does it look right? (y/n)
 › y
 ✔ your new signature is updated: ada_it-consultant.html

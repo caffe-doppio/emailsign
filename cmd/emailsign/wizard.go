@@ -336,29 +336,29 @@ func (w wizard) preview(card signature.Card) {
 	rows(strings.Join([]string{card.Phone, card.LinkedIn, card.GitHub, card.Location}, " · "), plain)
 	rows("SIRET "+card.GroupedSIRET(), style(dim))
 	rows("PGP "+card.Fingerprint, style(dim))
-	rows("", plain)
+	border("╰", "╯")
 
-	bar, legend, sum := "", "", 0
+	// As in the HTML, the bar is below the frame and as wide.
+	bar, legend, sum, width := "", "", 0, inner+4
 	for i, s := range card.Stack {
-		cells := inner*(sum+s.Percent)/100 - inner*sum/100
+		cells := width*(sum+s.Percent)/100 - width*sum/100
 		sum += s.Percent
 		bar += w.paint(ansi(s.Color), strings.Repeat(block(i), cells))
 		legend += fmt.Sprintf("%s %s %d%%  ", block(i), s.Name, s.Percent)
 	}
-	fmt.Fprintln(w.out, w.paint(dim, "│"), bar, w.paint(dim, "│"))
+	fmt.Fprintln(w.out, bar)
 	next := 0
-	rows(legend, func(s string) string {
-		if !w.color {
-			return s
+	for _, line := range wrap(legend, width) {
+		if w.color {
+			parts := strings.Split(line, "█")
+			for i := range parts[1:] {
+				parts[i] += w.paint(ansi(card.Stack[next].Color), "█")
+				next++
+			}
+			line = strings.Join(parts, "")
 		}
-		parts := strings.Split(s, "█")
-		for i := range parts[1:] {
-			parts[i] += w.paint(ansi(card.Stack[next].Color), "█")
-			next++
-		}
-		return strings.Join(parts, "")
-	})
-	border("╰", "╯")
+		fmt.Fprintln(w.out, line)
+	}
 }
 
 // wrap breaks text at spaces, and inside a word wider than the line.

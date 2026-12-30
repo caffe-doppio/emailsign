@@ -164,12 +164,17 @@ func TestRender(t *testing.T) {
 		"SIRET 123 456 782 00010</td>",
 		"London, UK",
 		`title="Go 60%, C&#43;&#43; 40%"`, // Infomaniak drops aria-label
+		"border-collapse: separate",       // a client that sets collapse makes the frame wider than the bar
 		`width="60%" height="12" bgcolor="#00ADD8"`,
 		`src="https://github.com/octocat.png" alt="Ada Lovelace" width="72" height="72"`,
 	} {
 		if !strings.Contains(string(html), want) {
 			t.Errorf("missing %s", want)
 		}
+	}
+	// A frame around the bar would add a grey pixel to each end of it.
+	if n := strings.Count(string(html), "border: 1px"); n != 0 {
+		t.Errorf("%d full borders", n)
 	}
 	// html/template writes ZgotmplZ in place of a value it judges unsafe.
 	if strings.Contains(string(html), "ZgotmplZ") {
