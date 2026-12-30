@@ -1,10 +1,9 @@
-// Command emailsign asks for a job title, a scope and a stack, and writes the
-// matching HTML email signature in the current directory. On request, it also
+// Command emailsign asks for a job title, a scope and a stack, previews the
+// matching HTML email signature and writes it in the current directory. On request, it also
 // installs the signature in an Infomaniak mailbox.
 package main
 
 import (
-	"bufio"
 	"context"
 	"errors"
 	"flag"
@@ -57,6 +56,12 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 	if card.Profile, err = signature.ParseEnv(envPath, env); err != nil {
 		return err
 	}
+	w := newWizard(in, out)
+	if w.screen {
+		fmt.Fprintln(out, w.paint(cyan, logo))
+	}
+	fmt.Fprintln(out, "Hello,", w.paint(bold, card.FirstName))
+
 	var mailbox infomaniak.Mailbox
 	if push { // fail before the questions, not after
 		if mailbox, err = openMailbox(envPath, api); err != nil {
@@ -82,40 +87,88 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 	if card.Fingerprint, err = signature.Fingerprint(gpgCtx, card.PGPKey); err != nil {
 		return err
 	}
-	fmt.Fprintln(out, "PGP key is valid:", card.Fingerprint)
+	w.done("your PGP key is valid", card.Fingerprint)
 
-	w := wizard{bufio.NewReader(in), out}
-	var path string
-	err = w.ask("Job title", func(s string) (err error) {
-		card.Job = s
-		path, err = signature.Filename(card.FirstName, s)
-		return err
-	})
+	historyPath := filepath.Join(filepath.Dir(envPath), "answers.json")
+	past, err := readHistory(historyPath)
 	if err != nil {
 		return err
 	}
+	if past != nil && w.keyboard != nil {
+		fmt.Fprintln(out, w.paint(dim, "Enter keeps a line, or edit it first"))
+	}
 
-	mode := os.O_EXCL
-	if _, err := os.Lstat(path); err == nil {
-		overwrite, err := w.confirm(path + " exists. Overwrite?")
+	var path, checked string
+	var mode int
+	for {
+		err = w.ask("Job title", past.suggest("").Job, func(s string) (err error) {
+			card.Job = s
+			path, err = signature.Filename(card.FirstName, s)
+			return err
+		})
 		if err != nil {
 			return err
 		}
-		if !overwrite {
-			fmt.Fprintln(out, "Kept", path)
-			if !push {
-				return nil
+
+		if path != checked { // no second question after a trip back from the preview
+			checked, mode = path, os.O_EXCL
+			if _, err := os.Lstat(path); err == nil {
+				overwrite, err := w.confirm(path + " exists. Overwrite?")
+				if err != nil {
+					return err
+				}
+				if !overwrite {
+					fmt.Fprintln(out, "Kept", path)
+					if !push {
+						return nil
+					}
+					kept, err := os.ReadFile(path)
+					if err != nil {
+						return err
+					}
+					return install(ctx, w, mailbox, card, kept)
+				}
+				mode = os.O_TRUNC
 			}
-			kept, err := os.ReadFile(path)
-			if err != nil {
-				return err
-			}
-			return install(ctx, w, mailbox, card, kept)
 		}
-		mode = os.O_TRUNC
+
+		if err := askSkills(w, past.suggest(card.Job), palette, &card); err != nil {
+			return err
+		}
+		w.preview(card)
+		right, err := w.confirm("Does it look right?")
+		if err != nil {
+			return err
+		}
+		past = past.with(card)
+		if right {
+			break
+		}
 	}
 
-	err = w.ask("Scope or key skills, comma-separated", func(s string) error {
+	html, err := signature.Render(card)
+	if err != nil {
+		return err
+	}
+	if err := write(path, mode, html); err != nil {
+		return err
+	}
+	if mode == os.O_TRUNC {
+		w.done("your new signature is updated", path)
+	} else {
+		w.done("your new signature is ready", path)
+	}
+	if err := past.write(historyPath); err != nil { // the signature itself is safe
+		fmt.Fprintln(out, "Warning: answers not kept for next time:", err)
+	}
+	if !push {
+		return nil
+	}
+	return install(ctx, w, mailbox, card, html)
+}
+
+func askSkills(w wizard, previous answers, palette signature.Palette, card *signature.Card) error {
+	err := w.ask("Scope or key skills, comma-separated", previous.Scope, func(s string) error {
 		card.Scope = nil
 		for item := range strings.SplitSeq(s, ",") {
 			if item = strings.TrimSpace(item); item != "" {
@@ -130,26 +183,29 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 	if err != nil {
 		return err
 	}
-	err = w.ask("Stack in percent, such as Go 45, Python 30, Shell 25", func(s string) (err error) {
-		card.Stack, err = signature.ParseStack(s, palette)
-		return err
-	})
-	if err != nil {
-		return err
+	for {
+		var off *signature.TotalError
+		err := w.ask("Stack in percent, such as Go 45, Python 30, Shell 25", previous.Stack, func(s string) (err error) {
+			previous.Stack = s
+			card.Stack, err = signature.ParseStack(s, palette)
+			var ok bool
+			if off, ok = errors.AsType[*signature.TotalError](err); ok && off.Scaled != nil {
+				return nil // settled below
+			}
+			return err
+		})
+		if err != nil || off == nil {
+			return err
+		}
+		use, err := w.confirm(fmt.Sprintf("The total is %d%%. Scale it to %s?", off.Total, signature.Card{Stack: off.Scaled}.StackLabel()))
+		if err != nil {
+			return err
+		}
+		if use {
+			card.Stack = off.Scaled
+			return nil
+		}
 	}
-
-	html, err := signature.Render(card)
-	if err != nil {
-		return err
-	}
-	if err := write(path, mode, html); err != nil {
-		return err
-	}
-	fmt.Fprintln(out, "Wrote", path)
-	if !push {
-		return nil
-	}
-	return install(ctx, w, mailbox, card, html)
 }
 
 func openMailbox(envPath, api string) (infomaniak.Mailbox, error) {
@@ -224,7 +280,7 @@ func install(ctx context.Context, w wizard, mailbox infomaniak.Mailbox, card sig
 		return fmt.Errorf("signature %d was sent but is not in the mailbox", id)
 	}
 	stored := after.List[at]
-	fmt.Fprintf(w.out, "Installed %q on Infomaniak, sent as %s <%s>\n", name, stored.FullName, stored.Sender)
+	w.done("your signature is on Infomaniak", fmt.Sprintf("%q, sent as %s <%s>", name, stored.FullName, stored.Sender))
 	if lost := infomaniak.Lost(string(html), stored.Content); lost != nil {
 		fmt.Fprintf(w.out, "Warning: Infomaniak changed or removed %s\n", strings.Join(lost, ", "))
 	}
@@ -250,41 +306,4 @@ func write(path string, mode int, data []byte) error {
 	}
 	_, err = f.Write(data)
 	return errors.Join(err, f.Close())
-}
-
-type wizard struct {
-	in  *bufio.Reader
-	out io.Writer
-}
-
-func (w wizard) confirm(question string) (yes bool, err error) {
-	err = w.ask(question+" (y/n)", func(s string) error {
-		switch strings.ToLower(s) {
-		case "y", "yes":
-			yes = true
-		case "n", "no":
-		default:
-			return errors.New("answer y or n")
-		}
-		return nil
-	})
-	return yes, err
-}
-
-// ask repeats the question until accept takes the answer or the input ends.
-func (w wizard) ask(question string, accept func(string) error) error {
-	for {
-		fmt.Fprintf(w.out, "%s: ", question)
-		line, readErr := w.in.ReadString('\n')
-		if line = strings.TrimSpace(line); line != "" {
-			err := accept(line)
-			if err == nil {
-				return nil
-			}
-			fmt.Fprintln(w.out, " ", err)
-		}
-		if readErr != nil {
-			return fmt.Errorf("no answer to %q: %w", question, readErr)
-		}
-	}
 }

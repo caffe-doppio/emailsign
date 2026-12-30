@@ -70,13 +70,18 @@ func (m *mailbox) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	reply(200, map[string]any{"result": "success", "data": data})
 }
 
-const answers = "Consultant IT\nintégration IA, product ownership\nGo 60, Python 40\n"
+const typed = "Consultant IT\nintégration IA, product ownership\nGo 60, Python 40\ny\n"
 
-// setup moves to an empty directory, with a stand-in gpg first on PATH.
+// setup moves to an empty directory, with a stand-in gpg first on PATH. env is
+// a copy of the example: run writes answers.json next to it.
 func setup(t *testing.T) (env string) {
 	t.Helper()
-	env, err := filepath.Abs("../../.env.example")
+	example, err := os.ReadFile("../../.env.example")
 	if err != nil {
+		t.Fatal(err)
+	}
+	env = filepath.Join(t.TempDir(), ".env")
+	if err := os.WriteFile(env, example, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	bin := t.TempDir()
@@ -93,7 +98,7 @@ func TestRun(t *testing.T) {
 	env := setup(t)
 	const path = "ada_consultant-it.html"
 
-	if err := run(t.Context(), strings.NewReader(answers), io.Discard, env, "", false); err != nil {
+	if err := run(t.Context(), strings.NewReader(typed), io.Discard, env, "", false); err != nil {
 		t.Fatal(err)
 	}
 	first, err := os.ReadFile(path)
@@ -116,7 +121,7 @@ func TestRun(t *testing.T) {
 	}
 
 	// Accepting gives the same bytes as the first run.
-	accept := strings.Replace(answers, "\n", "\ny\n", 1)
+	accept := strings.Replace(typed, "\n", "\ny\n", 1)
 	if err := run(t.Context(), strings.NewReader(accept), io.Discard, env, "", false); err != nil {
 		t.Fatal(err)
 	}
@@ -138,17 +143,10 @@ func TestRunStopsWhenInputEnds(t *testing.T) {
 // withMailbox copies the example next to an infomaniak.env for the fake server.
 func withMailbox(t *testing.T, token string) (env string, fake *mailbox, api string) {
 	t.Helper()
-	example, err := os.ReadFile(setup(t))
-	if err != nil {
-		t.Fatal(err)
-	}
-	dir := t.TempDir()
-	env = filepath.Join(dir, ".env")
+	env = setup(t)
 	conf := "IK_TOKEN=" + token + "\nIK_MAIL_HOSTING=42\nIK_MAILBOX=ada\n"
-	for path, data := range map[string]string{env: string(example), filepath.Join(dir, "infomaniak.env"): conf} {
-		if err := os.WriteFile(path, []byte(data), 0o600); err != nil {
-			t.Fatal(err)
-		}
+	if err := os.WriteFile(filepath.Join(filepath.Dir(env), "infomaniak.env"), []byte(conf), 0o600); err != nil {
+		t.Fatal(err)
 	}
 	fake = &mailbox{list: []map[string]any{}, defaults: map[string]any{"default_signature_id": 1, "default_reply_signature_id": 3}}
 	server := httptest.NewServer(fake)
@@ -168,7 +166,7 @@ func TestPush(t *testing.T) {
 		return out.String()
 	}
 
-	out := push(answers + "y\n")
+	out := push(typed + "y\n")
 	if got := strings.Join(fake.calls, ", "); got != "POST , POST /set_defaults" {
 		t.Errorf("first push: %s", got)
 	}
@@ -197,7 +195,7 @@ func TestPush(t *testing.T) {
 
 func TestPushRefusedToken(t *testing.T) {
 	env, fake, api := withMailbox(t, "expired")
-	err := run(t.Context(), strings.NewReader(answers), io.Discard, env, api, true)
+	err := run(t.Context(), strings.NewReader(typed), io.Discard, env, api, true)
 	if err == nil || !strings.Contains(err.Error(), "HTTP 401: not_authorized") {
 		t.Errorf("got %v", err)
 	}

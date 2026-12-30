@@ -91,8 +91,48 @@ func ParseStack(input string, palette Palette) ([]Share, error) {
 		total += percent
 	}
 	if total != 100 {
-		return nil, fmt.Errorf("the total is %d%%, it must be 100%%", total)
+		return nil, &TotalError{total, scale(shares, total)}
 	}
-	slices.SortStableFunc(shares, func(a, b Share) int { return b.Percent - a.Percent })
+	sortShares(shares)
 	return shares, nil
+}
+
+func sortShares(shares []Share) {
+	slices.SortStableFunc(shares, func(a, b Share) int { return b.Percent - a.Percent })
+}
+
+// TotalError is a stack that is right but for its total.
+type TotalError struct {
+	Total  int
+	Scaled []Share // same proportions at 100%, nil when a share would fall to 0%
+}
+
+func (e *TotalError) Error() string {
+	return fmt.Sprintf("the total is %d%%, it must be 100%%", e.Total)
+}
+
+// scale brings the total to 100. The points lost to rounding go to the shares
+// that lost the most.
+func scale(shares []Share, total int) []Share {
+	scaled := slices.Clone(shares)
+	missing := 100
+	for i := range scaled {
+		scaled[i].Percent = shares[i].Percent * 100 / total
+		missing -= scaled[i].Percent
+	}
+	order := make([]int, len(shares))
+	for i := range order {
+		order[i] = i
+	}
+	slices.SortStableFunc(order, func(a, b int) int {
+		return shares[b].Percent*100%total - shares[a].Percent*100%total
+	})
+	for _, i := range order[:missing] { // each share lost less than one point
+		scaled[i].Percent++
+	}
+	if slices.ContainsFunc(scaled, func(s Share) bool { return s.Percent == 0 }) {
+		return nil
+	}
+	sortShares(scaled)
+	return scaled
 }

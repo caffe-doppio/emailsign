@@ -1,6 +1,7 @@
 package signature
 
 import (
+	"errors"
 	"os"
 	"strings"
 	"testing"
@@ -94,6 +95,29 @@ func TestParseStack(t *testing.T) {
 	} {
 		if _, err := ParseStack(input, p); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%q: got %v, want an error with %q", input, err, want)
+		}
+	}
+}
+
+func TestScale(t *testing.T) {
+	p, err := DefaultPalette()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for input, want := range map[string]string{
+		"Go 45, JS 35, Rust 15, C++ 5, Python 20": "Go 38%, JavaScript 29%, Python 17%, Rust 12%, C++ 4%",
+		"Go 1, C 1, Rust 1":                       "Go 34%, C 33%, Rust 33%",
+		"Go 60":                                   "Go 100%",
+		"Go 999, C 1":                             "", // C would vanish
+	} {
+		_, err := ParseStack(input, p)
+		off, ok := errors.AsType[*TotalError](err)
+		if !ok {
+			t.Errorf("%s: got %v", input, err)
+			continue
+		}
+		if got := (Card{Stack: off.Scaled}).StackLabel(); got != want {
+			t.Errorf("%s: got %q, want %q", input, got, want)
 		}
 	}
 }

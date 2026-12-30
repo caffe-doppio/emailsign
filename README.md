@@ -42,12 +42,13 @@ I like to share what I make for myself, so here it is, for my fellow freelance n
 
 | | |
 | --- | --- |
-| 🧰 **One signature per job** | Your details live in one file. The wizard asks for the job title, the scope and the stack, then writes `firstname_job-title.html`. It asks before overwriting. |
+| 🧰 **One signature per job** | Your details live in one file. The wizard asks for the job title, the scope and the stack, shows a preview, then writes `firstname_job-title.html`. It asks before overwriting. |
+| ✏️ **Change one line, keep the rest** | Your last answers are already filled in: Enter keeps a line, or edit it in place. If the stack no longer adds up to 100%, it offers to scale it. |
 | 🎨 **Your stack as a language bar** | In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else. |
 | 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. |
 | ✉️ **HTML that mail clients accept** | A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode. |
 | 🚀 **Straight into Infomaniak** | With `-push`, the signature goes to your mailbox through the [@Infomaniak](https://github.com/Infomaniak) API. It asks before replacing one or changing the default. |
-| 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes one HTML file. |
+| 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. |
 
 ## Install
 
@@ -63,12 +64,39 @@ Then copy [`.env.example`](.env.example) to `~/.config/emailsign/.env` and [fill
 
 ```console
 $ emailsign
-PGP key is valid: 0123456789ABCDEF0123456789ABCDEF01234567
-Job title: IT Consultant
-Scope or key skills, comma-separated: business software, AI integration, product ownership
-Stack in percent, such as Go 45, Python 30, Shell 25: Go 45, Python 30, Shell 25
-Wrote ada_it-consultant.html
+Hello, Ada
+✔ your PGP key is valid: 0123456789ABCDEF0123456789ABCDEF01234567
+Enter keeps a line, or edit it first
+Job title
+› IT Consultant
+ada_it-consultant.html exists. Overwrite? (y/n)
+› y
+Scope or key skills, comma-separated
+› business software, AI integration, product ownership
+Stack in percent, such as Go 45, Python 30, Shell 25
+› Go 45%, Python 30%, Shell 25%
+
+╭──────────────────────────────────────────────────────────╮
+│ Ada Lovelace                                             │
+│ IT Consultant                                            │
+│ business software · AI integration · product ownership   │
+│                                                          │
+│ +33 6 39 98 12 34 · ada-lovelace-example · octocat ·     │
+│ London, UK                                               │
+│ SIRET 123 456 782 00010                                  │
+│ PGP 0123456789ABCDEF0123456789ABCDEF01234567             │
+│                                                          │
+│ █████████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │
+│ █ Go 45% ▓ Python 30% ▒ Shell 25%                        │
+╰──────────────────────────────────────────────────────────╯
+Does it look right? (y/n)
+› y
+✔ your new signature is updated: ada_it-consultant.html
 ```
+
+The usual shell keys work in a line: arrows, Home, End, Ctrl-A, Ctrl-E, Ctrl-U, Ctrl-W. Answer `n` to the preview to go through the lines again. In a terminal, the bar has its colours, unless `NO_COLOR` is set.
+
+Your answers are kept in `answers.json`, next to your `.env`, one entry per job: type the title of an older one to get its scope and stack back.
 
 On Infomaniak, [`-push`](#infomaniak) installs it for you. Elsewhere, paste the HTML source into your mail client if it has an HTML editor. Otherwise, open the file in a browser, select all, copy, and paste into the signature settings.
 
