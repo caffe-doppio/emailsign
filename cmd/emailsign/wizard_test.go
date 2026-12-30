@@ -14,7 +14,7 @@ import (
 func wizardRun(t *testing.T, env, input string) string {
 	t.Helper()
 	var out bytes.Buffer
-	if err := run(t.Context(), strings.NewReader(input), &out, env, "", false); err != nil {
+	if err := run(t.Context(), strings.NewReader(input), &out, env, "", false, false); err != nil {
 		t.Fatalf("%v\n%s", err, &out)
 	}
 	return out.String()
@@ -55,7 +55,7 @@ func TestPreviewRefused(t *testing.T) {
 	}
 
 	// Refused, then the input ends: nothing is written.
-	err := run(t.Context(), strings.NewReader("CTO\nIA\nGo 100\nn\n"), io.Discard, env, "", false)
+	err := run(t.Context(), strings.NewReader("CTO\nIA\nGo 100\nn\n"), io.Discard, env, "", false, false)
 	if _, statErr := os.Lstat("ada_cto.html"); err == nil || statErr == nil {
 		t.Errorf("written after a no: %v", err)
 	}
@@ -84,7 +84,7 @@ func TestBrokenAnswers(t *testing.T) {
 	if err := os.WriteFile(path, []byte(`[{"title":"CTO"}]`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	err := run(t.Context(), strings.NewReader(typed), io.Discard, env, "", false)
+	err := run(t.Context(), strings.NewReader(typed), io.Discard, env, "", false, false)
 	if err == nil || !strings.Contains(err.Error(), path) {
 		t.Errorf("got %v", err)
 	}

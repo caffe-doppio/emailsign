@@ -16,20 +16,25 @@ import (
 	"github.com/caffe-doppio/emailsign/internal/signature"
 )
 
-const logo = ` .-----------.
- | \       / |   emailsign
- |  '-. .-'  |   your stack, your key,
- |     '     |   your signature
- '-----------'
+// The lettering is the "standard" font of figlet, with ' for the backtick that a
+// raw string cannot hold.
+const logo = `                      _ _     _
+  ___ _ __ ___   __ _(_) |___(_) __ _ _ __
+ / _ \ '_ ' _ \ / _' | | / __| |/ _' | '_ \
+|  __/ | | | | | (_| | | \__ \ | (_| | | | |
+ \___|_| |_| |_|\__,_|_|_|___/_|\__, |_| |_|
+                                |___/
+  your stack, your key, your signature
 `
 
 // SGR codes, see ECMA-48.
 const (
-	bold  = "1"
-	dim   = "2"
-	red   = "31"
-	green = "32"
-	cyan  = "36"
+	bold   = "1"
+	dim    = "2"
+	red    = "31"
+	green  = "32"
+	yellow = "33"
+	cyan   = "36"
 )
 
 type wizard struct {

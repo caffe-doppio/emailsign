@@ -1,6 +1,6 @@
 // Command emailsign asks for a job title, a scope and a stack, previews the
 // matching HTML email signature and writes it in the current directory. On request, it also
-// installs the signature in an Infomaniak mailbox.
+// installs the signature in an Infomaniak mailbox or in Thunderbird.
 package main
 
 import (
@@ -18,18 +18,20 @@ import (
 
 	"github.com/caffe-doppio/emailsign/internal/infomaniak"
 	"github.com/caffe-doppio/emailsign/internal/signature"
+	"github.com/caffe-doppio/emailsign/internal/thunderbird"
 )
 
 func main() {
 	envPath := flag.String("env", defaultEnv(), "file holding the SIG_* values; an optional colors.css is read next to it")
 	push := flag.Bool("push", false, "also install the signature in the Infomaniak mailbox set in infomaniak.env, next to the -env file")
+	local := flag.Bool("thunderbird", false, "also install the signature in the default Thunderbird profile of this computer")
 	photo := flag.String("upload-photo", "", "send this image to Infomaniak, print its URL and stop")
 	flag.Parse()
 	var err error
 	if *photo != "" {
 		err = uploadPhoto(context.Background(), os.Stdout, *envPath, infomaniak.API, *photo)
 	} else {
-		err = run(context.Background(), os.Stdin, os.Stdout, *envPath, infomaniak.API, *push)
+		err = run(context.Background(), os.Stdin, os.Stdout, *envPath, infomaniak.API, *push, *local)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "emailsign:", err)
@@ -46,7 +48,7 @@ func defaultEnv() string {
 	return filepath.Join(dir, "emailsign", ".env")
 }
 
-func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, push bool) error {
+func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, push, local bool) error {
 	env, err := os.Open(envPath)
 	if err != nil {
 		return fmt.Errorf("%w\nstart from .env.example", err)
@@ -68,6 +70,12 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 			return err
 		}
 	}
+	var profile thunderbird.Profile
+	if local {
+		if profile, err = thunderbird.Find(); err != nil {
+			return err
+		}
+	}
 
 	palette, err := signature.DefaultPalette()
 	if err != nil {
@@ -84,10 +92,14 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 
 	gpgCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	if card.Fingerprint, err = signature.Fingerprint(gpgCtx, card.PGPKey); err != nil {
+	var renewal string
+	if card.Fingerprint, renewal, err = signature.Fingerprint(gpgCtx, card.PGPKey); err != nil {
 		return err
 	}
 	w.done("your PGP key is valid", card.Fingerprint)
+	if renewal != "" {
+		fmt.Fprintln(out, w.paint(yellow, "! "+renewal))
+	}
 
 	historyPath := filepath.Join(filepath.Dir(envPath), "answers.json")
 	past, err := readHistory(historyPath)
@@ -100,6 +112,17 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 
 	var path, checked string
 	var mode int
+	deliver := func(html []byte) error {
+		if local {
+			if err := installLocally(w, profile, path, html); err != nil {
+				return err
+			}
+		}
+		if push {
+			return install(ctx, w, mailbox, card, html)
+		}
+		return nil
+	}
 	for {
 		err = w.ask("Job title", past.suggest("").Job, func(s string) (err error) {
 			card.Job = s
@@ -119,14 +142,14 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 				}
 				if !overwrite {
 					fmt.Fprintln(out, "Kept", path)
-					if !push {
+					if !push && !local {
 						return nil
 					}
 					kept, err := os.ReadFile(path)
 					if err != nil {
 						return err
 					}
-					return install(ctx, w, mailbox, card, kept)
+					return deliver(kept)
 				}
 				mode = os.O_TRUNC
 			}
@@ -161,10 +184,7 @@ func run(ctx context.Context, in io.Reader, out io.Writer, envPath, api string, 
 	if err := past.write(historyPath); err != nil { // the signature itself is safe
 		fmt.Fprintln(out, "Warning: answers not kept for next time:", err)
 	}
-	if !push {
-		return nil
-	}
-	return install(ctx, w, mailbox, card, html)
+	return deliver(html)
 }
 
 func askSkills(w wizard, previous answers, palette signature.Palette, card *signature.Card) error {

@@ -23,6 +23,8 @@ var mutants = []struct{ name, file, old, new string }{
 	{"synonym keeps the old colour", "internal/signature/stack.go", "if t == old {", "if t == old && false {"},
 	{"revoked key accepted", "internal/signature/pgp.go", `"r": "revoked", `, ""},
 	{"first of several keys", "internal/signature/pgp.go", "switch len(usable) {", "switch min(len(usable), 1) {"},
+	{"expired subkey unnoticed", "internal/signature/pgp.go", `add(use.name, last, " "+last.fingerprint)`, ""},
+	{"replaced subkey reported", "internal/signature/pgp.go", "part.expires > last.expires", "last.fingerprint == \"\""},
 	{"HTML not escaped", "internal/signature/render.go", `"html/template"`, `"text/template"`},
 	{"path in a job title", "internal/signature/render.go", "!unicode.IsLetter(r) && !unicode.IsDigit(r)", "unicode.IsSpace(r)"},
 	{"overwrite after a no", "cmd/emailsign/main.go", "if !overwrite {", "if !overwrite && false {"},
@@ -36,6 +38,9 @@ var mutants = []struct{ name, file, old, new string }{
 	{"bare answer refused", "internal/infomaniak/infomaniak.go", "if answer.Data != nil {", "if true {"},
 	{"changed HTML unnoticed", "internal/infomaniak/infomaniak.go", "!strings.Contains(stored, strings.ToLower(landmark)) && ", "false && "},
 	{"homonym chosen", "internal/infomaniak/infomaniak.go", "if found != nil {", "if false {"},
+	{"Thunderbird open", "internal/thunderbird/lock_unix.go", "return nil, ErrOpen", "return func() error { return nil }, nil"},
+	{"relative path forgotten", "internal/thunderbird/thunderbird.go", `{"sig_file-rel", quote("[ProfD]" + folder + "/" + name)},`, ""},
+	{"Thunderbird changed after a no", "cmd/emailsign/thunderbird.go", "if accepted {", "if accepted || true {"},
 	{"dashes taken for a token", "cmd/leakcheck/main.go", "!strings.ContainsFunc(s, unicode.IsDigit) || strings.ToLower(s) == s || strings.ToUpper(s) == s", "!strings.ContainsFunc(s, unicode.IsDigit) && false"},
 	{"leak not reported", "cmd/leakcheck/main.go", "if leaks > 0 {", "if false {"},
 }

@@ -98,7 +98,7 @@ func TestRun(t *testing.T) {
 	env := setup(t)
 	const path = "ada_consultant-it.html"
 
-	if err := run(t.Context(), strings.NewReader(typed), io.Discard, env, "", false); err != nil {
+	if err := run(t.Context(), strings.NewReader(typed), io.Discard, env, "", false, false); err != nil {
 		t.Fatal(err)
 	}
 	first, err := os.ReadFile(path)
@@ -113,7 +113,7 @@ func TestRun(t *testing.T) {
 	if err := os.WriteFile(path, []byte("mine"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := run(t.Context(), strings.NewReader("Consultant IT\nmaybe\nn\n"), io.Discard, env, "", false); err != nil {
+	if err := run(t.Context(), strings.NewReader("Consultant IT\nmaybe\nn\n"), io.Discard, env, "", false, false); err != nil {
 		t.Fatal(err)
 	}
 	if got, _ := os.ReadFile(path); string(got) != "mine" {
@@ -122,7 +122,7 @@ func TestRun(t *testing.T) {
 
 	// Accepting gives the same bytes as the first run.
 	accept := strings.Replace(typed, "\n", "\ny\n", 1)
-	if err := run(t.Context(), strings.NewReader(accept), io.Discard, env, "", false); err != nil {
+	if err := run(t.Context(), strings.NewReader(accept), io.Discard, env, "", false, false); err != nil {
 		t.Fatal(err)
 	}
 	if got, _ := os.ReadFile(path); !bytes.Equal(got, first) {
@@ -132,7 +132,7 @@ func TestRun(t *testing.T) {
 
 func TestRunStopsWhenInputEnds(t *testing.T) {
 	env := setup(t)
-	if err := run(t.Context(), strings.NewReader("Consultant IT\nIA\nGo 60\n"), io.Discard, env, "", false); err == nil {
+	if err := run(t.Context(), strings.NewReader("Consultant IT\nIA\nGo 60\n"), io.Discard, env, "", false, false); err == nil {
 		t.Error("a stack at 60% was accepted")
 	}
 	if left, _ := filepath.Glob("*"); left != nil {
@@ -160,7 +160,7 @@ func TestPush(t *testing.T) {
 		t.Helper()
 		fake.calls = nil
 		var out bytes.Buffer
-		if err := run(t.Context(), strings.NewReader(input), &out, env, api, true); err != nil {
+		if err := run(t.Context(), strings.NewReader(input), &out, env, api, true, false); err != nil {
 			t.Fatalf("%v\n%s", err, &out)
 		}
 		return out.String()
@@ -195,7 +195,7 @@ func TestPush(t *testing.T) {
 
 func TestPushRefusedToken(t *testing.T) {
 	env, fake, api := withMailbox(t, "expired")
-	err := run(t.Context(), strings.NewReader(typed), io.Discard, env, api, true)
+	err := run(t.Context(), strings.NewReader(typed), io.Discard, env, api, true, false)
 	if err == nil || !strings.Contains(err.Error(), "HTTP 401: not_authorized") {
 		t.Errorf("got %v", err)
 	}

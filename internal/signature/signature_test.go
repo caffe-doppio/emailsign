@@ -3,8 +3,10 @@ package signature
 import (
 	"errors"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 const example = "../../.env.example"
@@ -123,13 +125,14 @@ func TestScale(t *testing.T) {
 }
 
 func TestPickKey(t *testing.T) {
+	now := time.Unix(1_800_000_000, 0)
 	key := func(validity, fpr, caps string) string {
 		return "sec:" + validity + ":255:22:X:1:::u:::" + caps + ":::\nfpr:::::::::" + fpr +
 			":\nssb:u:255:18:Y:1::::::e:::\nfpr:::::::::SUBKEY:\n"
 	}
 	good, revoked := key("u", "GOOD", "scESC"), key("r", "OLD", "sc")
-	if got, err := pickKey(revoked + good); got != "GOOD" || err != nil {
-		t.Errorf("got %q, %v", got, err)
+	if got, renewal, err := pickKey(revoked+good, now); got != "GOOD" || renewal != "" || err != nil {
+		t.Errorf("got %q, %q, %v", got, renewal, err)
 	}
 	for name, tc := range map[string]struct{ colons, want string }{
 		"none":      {"", "no usable"},
@@ -139,9 +142,59 @@ func TestPickKey(t *testing.T) {
 		"certify":   {key("u", "OLD", "cC"), "unable to sign or encrypt"},
 		"ambiguous": {good + key("u", "OTHER", "scSC"), "several usable keys"},
 	} {
-		if _, err := pickKey(tc.colons); err == nil || !strings.Contains(err.Error(), tc.want) {
+		if _, _, err := pickKey(tc.colons, now); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("%s: got %v, want an error with %q", name, err, tc.want)
 		}
+	}
+}
+
+func TestRenewal(t *testing.T) {
+	const day = 24 * 60 * 60
+	now := time.Unix(1_800_000_000, 0)
+	part := func(kind, state, fpr, caps string, days int64) string {
+		expires := ""
+		if days != 0 {
+			expires = strconv.FormatInt(now.Unix()+days*day, 10)
+		}
+		return kind + ":" + state + ":255:22:X:1:" + expires + "::u:::" + caps + ":::\nfpr:::::::::" + fpr + ":\n"
+	}
+	const primary, subkey = "gpg --quick-set-expire KEY 1y\n", "gpg --quick-set-expire KEY 1y SUB\n"
+	for name, tc := range map[string]struct {
+		colons string
+		want   []string // commands, in order
+	}{
+		"never expires":        {part("sec", "u", "KEY", "scESC", 0) + part("ssb", "u", "SUB", "e", 0), nil},
+		"far away":             {part("sec", "u", "KEY", "scESC", 31) + part("ssb", "u", "SUB", "e", 31), nil},
+		"primary soon":         {part("sec", "u", "KEY", "scESC", 29) + part("ssb", "u", "SUB", "e", 29), []string{primary}},
+		"subkey soon":          {part("sec", "u", "KEY", "scESC", 0) + part("ssb", "u", "SUB", "e", 29), []string{subkey}},
+		"subkey expired":       {part("sec", "u", "KEY", "scSC", 90) + part("ssb", "e", "SUB", "e", -9), []string{subkey}},
+		"both":                 {part("sec", "u", "KEY", "scESC", 20) + part("ssb", "u", "SUB", "e", 10), []string{primary, subkey}},
+		"subkey replaced":      {part("sec", "u", "KEY", "scESC", 0) + part("ssb", "e", "OLD", "e", -9) + part("ssb", "u", "SUB", "e", 90), nil},
+		"replacement revoked":  {part("sec", "u", "KEY", "scSC", 0) + part("ssb", "e", "SUB", "e", -9) + part("ssb", "r", "BAD", "e", 90), []string{subkey}},
+		"primary signs itself": {part("sec", "u", "KEY", "scSC", 0) + part("ssb", "e", "SUB", "s", -9), nil},
+		"signing subkey":       {part("sec", "u", "KEY", "cSC", 0) + part("ssb", "u", "SUB", "s", 9), []string{subkey}},
+	} {
+		got, renewal, err := pickKey(tc.colons, now)
+		if got != "KEY" || err != nil || strings.Count(renewal, "gpg ") != len(tc.want) {
+			t.Errorf("%s: got %q, %v, %q", name, got, err, renewal)
+		}
+		rest := renewal
+		for _, want := range tc.want {
+			var ok bool
+			if _, rest, ok = strings.Cut(rest, want); !ok {
+				t.Errorf("%s: no %q in %q", name, want, renewal)
+			}
+		}
+	}
+
+	// An expired key still stops the tool, and says how to extend it.
+	_, _, err := pickKey(part("sec", "e", "KEY", "sc", -9), now)
+	if err == nil || !strings.Contains(err.Error(), "KEY is expired") || !strings.Contains(err.Error(), primary) {
+		t.Errorf("got %v", err)
+	}
+	// A revoked one cannot be extended.
+	if _, _, err := pickKey(part("sec", "r", "KEY", "sc", -9), now); err == nil || strings.Contains(err.Error(), "gpg ") {
+		t.Errorf("got %v", err)
 	}
 }
 

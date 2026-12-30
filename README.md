@@ -3,7 +3,7 @@
 # 🖋️ emailsign
 
 **An email signature that looks like a GitHub repository card.**<br>
-Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, a new job title takes three questions, and Infomaniak users can skip the copy-paste.
+Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, a new job title takes three questions, and Infomaniak and Thunderbird users can skip the copy-paste.
 
 [![CI](https://github.com/caffe-doppio/emailsign/actions/workflows/ci.yml/badge.svg)](https://github.com/caffe-doppio/emailsign/actions/workflows/ci.yml)
 [![License: EUPL-1.2](https://img.shields.io/badge/license-EUPL--1.2-blue)](LICENSE)
@@ -25,7 +25,7 @@ Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, 
 - [How it works](#how-it-works)
 - [Install](#install)
 - [Usage](#usage)
-  - [Configuration](#configuration) · [PGP key](#pgp-key) · [Colours](#colours) · [Infomaniak](#infomaniak)
+  - [Configuration](#configuration) · [PGP key](#pgp-key) · [Colours](#colours) · [Infomaniak](#infomaniak) · [Thunderbird](#thunderbird)
 - [Mail clients](#mail-clients)
 - [Development](#development)
 - [License](#license)
@@ -45,10 +45,11 @@ I like to share what I make for myself, so here it is, for my fellow freelance n
 | 🧰 **One signature per job** | Your details live in one file. The wizard asks for the job title, the scope and the stack, shows a preview, then writes `firstname_job-title.html`. It asks before overwriting. |
 | ✏️ **Change one line, keep the rest** | Your last answers are already filled in: Enter keeps a line, or edit it in place. If the stack no longer adds up to 100%, it offers to scale it. |
 | 🎨 **Your stack as a language bar** | In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else. |
-| 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. |
+| 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. Thirty days before the end, it gives you the command to renew. |
 | ✉️ **HTML that mail clients accept** | A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode. |
 | 🚀 **Straight into Infomaniak** | With `-push`, the signature goes to your mailbox through the [@Infomaniak](https://github.com/Infomaniak) API. It asks before replacing one or changing the default. |
-| 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. |
+| 🐦 **Or into Thunderbird** | With `-thunderbird`, the file goes into your local profile and the settings point to it, for the addresses you choose. |
+| 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. `-thunderbird` adds your local profile, still without network. |
 
 ## Install
 
@@ -62,42 +63,45 @@ Then copy [`.env.example`](.env.example) to `~/.config/emailsign/.env` and [fill
 
 ## Usage
 
+<img src="docs/demo.gif" width="640" alt="Recording of emailsign in a terminal. Ada types a job title, a scope and a stack, sees a preview of the card with its colour bar, answers y, and the signature is written. The full text is below.">
+
+<details>
+<summary>The same session as text</summary>
+
 ```console
 $ emailsign
 Hello, Ada
 ✔ your PGP key is valid: 0123456789ABCDEF0123456789ABCDEF01234567
-Enter keeps a line, or edit it first
 Job title
 › IT Consultant
-ada_it-consultant.html exists. Overwrite? (y/n)
-› y
 Scope or key skills, comma-separated
 › business software, AI integration, product ownership
 Stack in percent, such as Go 45, Python 30, Shell 25
-› Go 45%, Python 30%, Shell 25%
+› Go 45, Python 30, Shell 25
 
-╭──────────────────────────────────────────────────────────╮
-│ Ada Lovelace                                             │
-│ IT Consultant                                            │
-│ business software · AI integration · product ownership   │
-│                                                          │
-│ +33 6 39 98 12 34 · ada-lovelace-example · octocat ·     │
-│ London, UK                                               │
-│ SIRET 123 456 782 00010                                  │
-│ PGP 0123456789ABCDEF0123456789ABCDEF01234567             │
-╰──────────────────────────────────────────────────────────╯
-███████████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+╭──────────────────────────────────────────────────────────────────╮
+│ Ada Lovelace                                                     │
+│ IT Consultant                                                    │
+│ business software · AI integration · product ownership           │
+│                                                                  │
+│ +33 6 39 98 12 34 · ada-lovelace-example · octocat · London, UK  │
+│ SIRET 123 456 782 00010                                          │
+│ PGP 0123456789ABCDEF0123456789ABCDEF01234567                     │
+╰──────────────────────────────────────────────────────────────────╯
+██████████████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 █ Go 45% ▓ Python 30% ▒ Shell 25%
 Does it look right? (y/n)
 › y
-✔ your new signature is updated: ada_it-consultant.html
+✔ your new signature is ready: ada_it-consultant.html
 ```
+
+</details>
 
 The usual shell keys work in a line: arrows, Home, End, Ctrl-A, Ctrl-E, Ctrl-U, Ctrl-W. Answer `n` to the preview to go through the lines again. In a terminal, the bar has its colours, unless `NO_COLOR` is set.
 
 Your answers are kept in `answers.json`, next to your `.env`, one entry per job: type the title of an older one to get its scope and stack back.
 
-On Infomaniak, [`-push`](#infomaniak) installs it for you. Elsewhere, paste the HTML source into your mail client if it has an HTML editor. Otherwise, open the file in a browser, select all, copy, and paste into the signature settings.
+On Infomaniak, [`-push`](#infomaniak) installs it for you, and so does [`-thunderbird`](#thunderbird) on your computer. Elsewhere, paste the HTML source into your mail client if it has an HTML editor. Otherwise, open the file in a browser, select all, copy, and paste into the signature settings.
 
 ### Configuration
 
@@ -116,6 +120,19 @@ Read from `~/.config/emailsign/.env`, or the file given to `-env`.
 ### PGP key
 
 emailsign looks for a *secret* key, so you cannot advertise a key you are unable to use. If `SIG_PGP_KEY` matches several usable keys, it lists them and stops: set it to one fingerprint.
+
+When the key has less than 30 days left, or has expired, emailsign prints the command that extends it by a year. It never runs it: your key is yours to change.
+
+```console
+✔ your PGP key is valid: 0123456789ABCDEF0123456789ABCDEF01234567
+! the primary key expires on 2027-01-14. To renew for a year:
+  gpg --quick-set-expire 0123456789ABCDEF0123456789ABCDEF01234567 1y
+Then share your public key again. The fingerprint stays the same.
+```
+
+It looks at the encryption and signing subkeys too. When the encryption one has expired, GnuPG still calls the key valid, but nobody can write to you encrypted.
+
+Renewing keeps the fingerprint, so your signatures stay correct. Your contacts need the new public key, though: send it wherever you published it. If your primary key is kept offline, run the command where it is. A revoked key cannot be renewed: create another one and update `SIG_PGP_KEY`.
 
 ### Colours
 
@@ -153,12 +170,30 @@ To install a signature you already generated, give the same job title and answer
 
 What the API does, including where it departs from its documentation: [`docs/infomaniak.md`](docs/infomaniak.md).
 
+### Thunderbird
+
+```bash
+emailsign -thunderbird    # generate, then install in Thunderbird
+```
+
+emailsign copies the signature to `emailsign/` in your default profile, then asks, for each of your addresses, whether to use it. Thunderbird must be closed at that moment, since it writes its settings back when it quits: if it is open, emailsign waits for you.
+
+Once an address uses a signature, generating it again only replaces the file, and Thunderbird can stay open. `-push` and `-thunderbird` work together.
+
+| System | Profiles |
+| --- | --- |
+| macOS | `~/Library/Thunderbird` |
+| Linux packages | `~/.thunderbird` |
+| Flatpak, Snap, Windows | Not supported |
+
+Three settings change in `prefs.js`: `attach_signature`, `sig_file` and `sig_file-rel`. The previous version is kept next to it, as `prefs.js.before-emailsign`. To go back, quit Thunderbird and rename it to `prefs.js`.
+
 ## Mail clients
 
 | Client | Result |
 | --- | --- |
 | Infomaniak Mail | Checked, pasted as HTML and with `-push` |
-| Thunderbird | Checked |
+| Thunderbird | Checked. The settings written by `-thunderbird` were checked with version 162 on macOS |
 | Outlook for Windows | Not tested. It ignores `border-radius`, so expect a square photo unless the image itself is round |
 | Others | Not tested. Issues with a screenshot are welcome |
 
@@ -168,9 +203,10 @@ What the API does, including where it departs from its documentation: [`docs/inf
 go test ./...
 go test -tags mutation ./internal/mutation   # remove each guard, expect a failure
 go run ./cmd/leakcheck                       # before every commit
+python3 docs/demo.py                         # record docs/demo.gif again
 ```
 
-The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompts and a few others. The Infomaniak tests run against a local stand-in, never the real API.
+The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompts and a few others. The Infomaniak tests run against a local stand-in, never the real API, and the Thunderbird tests against a temporary profile. `demo.py` films the real program with Ada's details, and needs ImageMagick and the JetBrainsMono Nerd Font.
 
 `leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint, an API token, an Infomaniak service ID or a `SIG_*` or `IK_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
 
