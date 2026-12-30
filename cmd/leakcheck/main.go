@@ -1,5 +1,5 @@
 // Command leakcheck fails when the repository holds a phone number, a SIRET, a
-// PGP fingerprint or a SIG_* assignment that is not in .env.example. It never
+// PGP fingerprint or a SIG_* or IK_* assignment that is not in .env.example. It never
 // prints the value it found: CI logs are public.
 package main
 
@@ -43,7 +43,7 @@ var shapes = []struct {
 	{"PGP fingerprint", regexp.MustCompile(`\b(?:[0-9A-F]{4}[ \x{a0}]*){9}[0-9A-F]{4}\b`), func(s string) string {
 		return separators.ReplaceAllString(s, "")
 	}},
-	{"SIG_* value", regexp.MustCompile(`(?m)^[ \t]*(?:export[ \t]+)?SIG_[A-Z_]+[ \t]*=[ \t]*\S.*$`), func(s string) string {
+	{"SIG_* or IK_* value", regexp.MustCompile(`(?m)^[ \t]*(?:export[ \t]+)?(?:SIG|IK)_[A-Z_]+[ \t]*=[ \t]*\S.*$`), func(s string) string {
 		return strings.TrimPrefix(strings.TrimSpace(s), "export ")
 	}},
 }

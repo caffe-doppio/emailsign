@@ -33,10 +33,10 @@ func TestRun(t *testing.T) {
 
 	// Split literals: leakcheck reads this file too.
 	for kind, value := range map[string]string{
-		"phone number":    "06 11 " + "22 33 44",
-		"SIRET":           "732 829 " + "320 00074",
-		"PGP fingerprint": strings.Repeat("ABCD ", 10),
-		"SIG_* value":     "SIG_" + "LAST_NAME=Hopper",
+		"phone number":        "06 11 " + "22 33 44",
+		"SIRET":               "732 829 " + "320 00074",
+		"PGP fingerprint":     strings.Repeat("ABCD ", 10),
+		"SIG_* or IK_* value": "IK_" + "TOKEN=abc",
 	} {
 		write("leak.txt", "\n"+value+"\n")
 		out.Reset()

@@ -3,7 +3,7 @@
 # 🖋️ emailsign
 
 **An email signature that looks like a GitHub repository card.**<br>
-Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, and a new job title takes three questions.
+Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, a new job title takes three questions, and Infomaniak users can skip the copy-paste.
 
 [![CI](https://github.com/caffe-doppio/emailsign/actions/workflows/ci.yml/badge.svg)](https://github.com/caffe-doppio/emailsign/actions/workflows/ci.yml)
 [![License: EUPL-1.2](https://img.shields.io/badge/license-EUPL--1.2-blue)](LICENSE)
@@ -25,7 +25,7 @@ Your stack is the language bar, your PGP fingerprint comes straight from GnuPG, 
 - [How it works](#how-it-works)
 - [Install](#install)
 - [Usage](#usage)
-  - [Configuration](#configuration) · [PGP key](#pgp-key) · [Colours](#colours)
+  - [Configuration](#configuration) · [PGP key](#pgp-key) · [Colours](#colours) · [Infomaniak](#infomaniak)
 - [Mail clients](#mail-clients)
 - [Development](#development)
 - [License](#license)
@@ -46,7 +46,8 @@ I like to share what I make for myself, so here it is, for my fellow freelance n
 | 🎨 **Your stack as a language bar** | In percent, in the colours GitHub uses. It says a lot to those who can read it, and stays out of the way for everyone else. |
 | 🔑 **A PGP key that works** | The fingerprint is read from your keyring. A revoked, expired or disabled key stops the tool. |
 | ✉️ **HTML that mail clients accept** | A table with inline styles, web-safe fonts and fixed image sizes, on a white background that holds in dark mode. |
-| 🔒 **No network** | emailsign reads your file and your keyring, and writes one HTML file. |
+| 🚀 **Straight into Infomaniak** | With `-push`, the signature goes to your mailbox through the API. It asks before replacing one or changing the default. |
+| 🔒 **No network unless you ask** | Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes one HTML file. |
 
 ## Install
 
@@ -69,7 +70,7 @@ Stack in percent, such as Go 45, Python 30, Shell 25: Go 45, Python 30, Shell 25
 Wrote ada_it-consultant.html
 ```
 
-Paste the HTML source into your mail client if it has an HTML editor. Otherwise, open the file in a browser, select all, copy, and paste into the signature settings.
+On Infomaniak, [`-push`](#infomaniak) installs it for you. Elsewhere, paste the HTML source into your mail client if it has an HTML editor. Otherwise, open the file in a browser, select all, copy, and paste into the signature settings.
 
 ### Configuration
 
@@ -101,6 +102,28 @@ To add a tool that is not a language, or change a colour, create a `colors.css` 
 
 The small GitHub icon links to this repository. To remove or replace it, edit [`signature.html.tmpl`](internal/signature/signature.html.tmpl) and rebuild.
 
+### Infomaniak
+
+Create a token in the [Manager](https://manager.infomaniak.com/v3/ng/profile/user/token/list), with the narrowest mail scope and an expiry date. Then write `infomaniak.env` next to your `.env`, readable by you alone (`chmod 600`):
+
+| Variable | Meaning |
+| --- | --- |
+| `IK_TOKEN` | The API token |
+| `IK_MAIL_HOSTING` | Numeric ID of your mail service |
+| `IK_MAILBOX` | The part of your address before the `@` |
+
+```bash
+emailsign -push                      # generate, then install in the mailbox
+emailsign -upload-photo photo.png    # host a photo, print the SIG_PHOTO_URL line
+```
+
+The signature is named after the job, such as `emailsign: IT Consultant`. If it exists, emailsign asks before replacing it. It then reads the signature back and lists any link, image or colour that Infomaniak changed. Making it the default is a separate question, and your default for replies never changes.
+
+To install a signature you already generated, give the same job title and answer `n` to the overwrite question.
+
+> [!CAUTION]
+> The token gives access to your mailbox settings, and lasts forever unless you set an expiry date. Never commit it.
+
 ## Mail clients
 
 | Client | Result |
@@ -117,9 +140,9 @@ go test -tags mutation ./internal/mutation   # remove each guard, expect a failu
 go run ./cmd/leakcheck                       # before every commit
 ```
 
-The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompt and a few others.
+The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompts and a few others. The Infomaniak tests run against a local stand-in, never the real API.
 
-`leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint or a `SIG_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
+`leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint or a `SIG_*` or `IK_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
 
 ## License
 

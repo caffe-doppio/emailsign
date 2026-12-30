@@ -3,13 +3,11 @@
 package signature
 
 import (
-	"bufio"
-	"errors"
-	"fmt"
 	"io"
 	"net/url"
 	"regexp"
-	"strings"
+
+	"github.com/caffe-doppio/emailsign/internal/envfile"
 )
 
 // Profile holds the values that do not change from one application to the next.
@@ -23,74 +21,21 @@ var (
 	gitHubRE   = regexp.MustCompile(`^[A-Za-z0-9-]{1,39}$`)
 )
 
-// ParseEnv reads a KEY=value file. It is strict: unknown, repeated, missing or
-// malformed keys are errors. Messages never quote a value, which is personal.
+// ParseEnv reads the SIG_* values.
 func ParseEnv(name string, r io.Reader) (Profile, error) {
 	var p Profile
-	notEmpty := func(s string) bool { return s != "" }
-	type field struct {
-		dst   *string
-		valid func(string) bool
-		want  string
-	}
-	keys := []string{
-		"SIG_FIRST_NAME", "SIG_LAST_NAME", "SIG_PHONE", "SIG_LINKEDIN",
-		"SIG_GITHUB", "SIG_LOCATION", "SIG_SIRET", "SIG_PHOTO_URL", "SIG_PGP_KEY",
-	}
-	fields := map[string]field{
-		"SIG_FIRST_NAME": {&p.FirstName, notEmpty, "a name"},
-		"SIG_LAST_NAME":  {&p.LastName, notEmpty, "a name"},
-		"SIG_PHONE":      {&p.Phone, phoneRE.MatchString, "an international number, such as +33 6 39 98 12 34"},
-		"SIG_LINKEDIN":   {&p.LinkedIn, linkedInRE.MatchString, "the handle alone, without linkedin.com/in/"},
-		"SIG_GITHUB":     {&p.GitHub, gitHubRE.MatchString, "the handle alone, without @ or github.com/"},
-		"SIG_LOCATION":   {&p.Location, notEmpty, "a city"},
-		"SIG_SIRET":      {&p.SIRET, ValidSIRET, "14 digits with a valid checksum"},
-		"SIG_PHOTO_URL":  {&p.PhotoURL, validPhotoURL, "an https:// URL"},
-		"SIG_PGP_KEY":    {&p.PGPKey, notEmpty, "a fingerprint, key ID or email address"},
-	}
-
-	seen := map[string]bool{}
-	scanner := bufio.NewScanner(r)
-	for n := 1; scanner.Scan(); n++ {
-		line := strings.TrimSpace(scanner.Text())
-		if line == "" || strings.HasPrefix(line, "#") {
-			continue
-		}
-		key, value, ok := strings.Cut(line, "=")
-		if !ok {
-			return Profile{}, fmt.Errorf("%s:%d: want KEY=value", name, n)
-		}
-		key, value = strings.TrimSpace(key), strings.TrimSpace(value)
-		if len(value) > 1 && (value[0] == '"' || value[0] == '\'') && value[len(value)-1] == value[0] {
-			value = value[1 : len(value)-1]
-		}
-		f, known := fields[key]
-		if !known {
-			return Profile{}, fmt.Errorf("%s:%d: unknown key %s", name, n, key)
-		}
-		if seen[key] {
-			return Profile{}, fmt.Errorf("%s:%d: %s is set twice", name, n, key)
-		}
-		seen[key] = true
-		if !f.valid(value) {
-			return Profile{}, fmt.Errorf("%s:%d: %s: want %s", name, n, key, f.want)
-		}
-		*f.dst = value
-	}
-	if err := scanner.Err(); err != nil {
-		return Profile{}, fmt.Errorf("%s: %w", name, err)
-	}
-
-	var missing []error
-	for _, key := range keys {
-		if !seen[key] {
-			missing = append(missing, fmt.Errorf("%s: %s is missing", name, key))
-		}
-	}
-	if err := errors.Join(missing...); err != nil {
-		return Profile{}, err
-	}
-	return p, nil
+	err := envfile.Read(name, r, []envfile.Field{
+		{Key: "SIG_FIRST_NAME", Dst: &p.FirstName, Valid: envfile.NotEmpty, Want: "a name"},
+		{Key: "SIG_LAST_NAME", Dst: &p.LastName, Valid: envfile.NotEmpty, Want: "a name"},
+		{Key: "SIG_PHONE", Dst: &p.Phone, Valid: phoneRE.MatchString, Want: "an international number, such as +33 6 39 98 12 34"},
+		{Key: "SIG_LINKEDIN", Dst: &p.LinkedIn, Valid: linkedInRE.MatchString, Want: "the handle alone, without linkedin.com/in/"},
+		{Key: "SIG_GITHUB", Dst: &p.GitHub, Valid: gitHubRE.MatchString, Want: "the handle alone, without @ or github.com/"},
+		{Key: "SIG_LOCATION", Dst: &p.Location, Valid: envfile.NotEmpty, Want: "a city"},
+		{Key: "SIG_SIRET", Dst: &p.SIRET, Valid: ValidSIRET, Want: "14 digits with a valid checksum"},
+		{Key: "SIG_PHOTO_URL", Dst: &p.PhotoURL, Valid: validPhotoURL, Want: "an https:// URL"},
+		{Key: "SIG_PGP_KEY", Dst: &p.PGPKey, Valid: envfile.NotEmpty, Want: "a fingerprint, key ID or email address"},
+	})
+	return p, err
 }
 
 // ValidSIRET checks the length and the Luhn checksum of a SIRET.

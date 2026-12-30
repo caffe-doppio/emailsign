@@ -15,7 +15,7 @@ import (
 )
 
 var mutants = []struct{ name, file, old, new string }{
-	{"unknown key accepted", "internal/signature/env.go", "if !known {", "if !known && false {"},
+	{"unknown key accepted", "internal/envfile/envfile.go", "if !known {", "if !known && false {"},
 	{"SIRET checksum ignored", "internal/signature/env.go", "sum%10 == 0", "true"},
 	{"plain http photo", "internal/signature/env.go", `u.Scheme == "https"`, "true"},
 	{"stack over or under 100", "internal/signature/stack.go", "total != 100", "false"},
@@ -25,6 +25,12 @@ var mutants = []struct{ name, file, old, new string }{
 	{"HTML not escaped", "internal/signature/render.go", `"html/template"`, `"text/template"`},
 	{"path in a job title", "internal/signature/render.go", "!unicode.IsLetter(r) && !unicode.IsDigit(r)", "unicode.IsSpace(r)"},
 	{"overwrite after a no", "cmd/emailsign/main.go", "if !overwrite {", "if !overwrite && false {"},
+	{"replace after a no", "cmd/emailsign/main.go", "if !replace {", "if !replace && false {"},
+	{"reply default lost", "cmd/emailsign/main.go", "SetDefault(ctx, id, after.DefaultReply)", "SetDefault(ctx, id, nil)"},
+	{"API error ignored", "internal/infomaniak/infomaniak.go", `resp.StatusCode/100 != 2 || answer.Result == "error"`, "false"},
+	{"bare answer refused", "internal/infomaniak/infomaniak.go", "if answer.Data != nil {", "if true {"},
+	{"changed HTML unnoticed", "internal/infomaniak/infomaniak.go", "!strings.Contains(stored, strings.ToLower(landmark)) && ", "false && "},
+	{"homonym chosen", "internal/infomaniak/infomaniak.go", "if found != nil {", "if false {"},
 	{"leak not reported", "cmd/leakcheck/main.go", "if leaks > 0 {", "if false {"},
 }
 

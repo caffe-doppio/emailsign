@@ -1,5 +1,6 @@
 # Personal data. .env.example holds fictional values and is the only one shared.
 .env*
+*.env
 !.env.example
 
 # Generated signatures carry a phone number and a SIRET.

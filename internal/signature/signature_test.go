@@ -28,9 +28,6 @@ func TestParseEnv(t *testing.T) {
 	}
 
 	for name, tc := range map[string]struct{ old, new, want string }{
-		"unknown key":  {"SIG_GITHUB=", "SIG_GITLAB=", "unknown key SIG_GITLAB"},
-		"missing key":  {"SIG_GITHUB=octocat", "", "SIG_GITHUB is missing"},
-		"repeated key": {"SIG_GITHUB=octocat", "SIG_GITHUB=octocat\nSIG_GITHUB=octocat", "set twice"},
 		"empty value":  {"SIG_LAST_NAME=Lovelace", "SIG_LAST_NAME=", "want a name"},
 		"bad checksum": {"SIG_SIRET=12345678200010", "SIG_SIRET=12345678200011", "valid checksum"},
 		"local phone":  {"SIG_PHONE=+33 6", "SIG_PHONE=06", "international number"},
