@@ -84,7 +84,7 @@ With `-thunderbird`, the file goes into your local profile and the settings poin
 
 ### No network unless you ask
 
-Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. `-thunderbird` adds your local profile, still without network. |
+Without `-push` or `-upload-photo`, emailsign only reads your files and your keyring, and writes the HTML file and your answers. `-thunderbird` adds your local profile, still without network.
 
 ## Install
 
@@ -233,7 +233,7 @@ Three settings change in `prefs.js`: `attach_signature`, `sig_file` and `sig_fil
 **Infomaniak Mail** Checked, pasted as HTML and with `-push`
 **Thunderbird** Checked. The settings written by `-thunderbird` were checked with version 162 on macOS 26.7.3
 
-Issues with a screenshot and contributions for others mail clients are welcome
+Issues with a screenshot and contributions for other mail clients are welcome
 
 ## Development
 
@@ -244,7 +244,7 @@ go run ./cmd/leakcheck                       # before every commit
 python3 docs/demo.py                         # record docs/demo.gif again
 ```
 
-The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompts and a few others. The Infomaniak tests run against a local stand-in, never the real API, and the Thunderbird tests against a temporary profile. `demo.py` films the real program with Ada's details, and needs ImageMagick and the JetBrainsMono Nerd Font.
+The [mutation tests](internal/mutation/mutation_test.go) are a short list written by hand: the SIRET checksum, the revoked key, the overwrite prompts and a few others. The Infomaniak tests run against a local stand-in, never the real API, and the Thunderbird tests against a temporary profile. `demo.py` films the real program with Ada's details, and needs [ImageMagick](https://imagemagick.org/) and the [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads).
 
 `leakcheck` fails on a phone number, a SIRET, an upper-case PGP fingerprint, an API token, an Infomaniak service ID or a `SIG_*` or `IK_*` assignment that is not in `.env.example`. It reads current files, not past commits, and does not detect names, handles or photo URLs on their own. CI runs it too, but by then the value is already public.
 
