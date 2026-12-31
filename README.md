@@ -96,6 +96,8 @@ go install github.com/caffe-doppio/emailsign/cmd/emailsign@latest
 
 Then copy [`.env.example`](.env.example) to `~/.config/emailsign/.env` and [fill it in](#configuration).
 
+If an AI agent runs or changes emailsign for you, point it at [`AGENTS.md`](AGENTS.md).
+
 ## Usage
 
 <img src="docs/demo.gif" width="640" alt="Recording of emailsign in a terminal. Ada types a job title, a scope and a stack, sees a preview of the card with its colour bar, answers y, and the signature is written. The full text is below.">
